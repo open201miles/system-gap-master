@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ellmos-ai/system-gap-master/schemas/trusted-peer-transfer-receipt.schema.json",
+  "$id": "https://github.com/open201miles/system-gap-master/schemas/trusted-peer-transfer-receipt.schema.json",
   "title": "Redacted host-local trusted-peer transfer receipt",
   "type": "object",
   "additionalProperties": false,

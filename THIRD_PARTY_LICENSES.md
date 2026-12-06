@@ -1,6 +1,6 @@
 # Third-Party Licenses & Transparency Notice
 
-> **Project:** `ellmos-ai/system-gap-master`
+> **Project:** `open201miles/system-gap-master`
 > **Audited:** 2026-10-01
 > **Repository License:** [MIT License](LICENSE)
 > **Canonical Notice:** [NOTICE](NOTICE)

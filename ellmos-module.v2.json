@@ -45,7 +45,7 @@
   "source_of_truth": {
     "type": "git-repository",
     "path": ".",
-    "repository": "https://github.com/ellmos-ai/system-gap-master"
+    "repository": "https://github.com/open201miles/system-gap-master"
   },
   "adapters": [
     {
@@ -71,7 +71,7 @@
       "type": "seam",
       "id": "ticket-route-intent",
       "role": "validated-ticket-master-intent-to-existing-transport",
-      "optional_dependency": "ticket-master @ git+https://github.com/ellmos-ai/ticket-master@cc508b0a6ac4ff18ad5efdd869c7cc0f50dbf2cc"
+      "optional_dependency": "ticket-master @ git+https://github.com/open201miles/ticket-master@cc508b0a6ac4ff18ad5efdd869c7cc0f50dbf2cc"
     },
     {
       "type": "seam",

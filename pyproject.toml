@@ -64,7 +64,7 @@ trusted-peer-sftp = ["paramiko>=5,<6"]
 # >=1.12,<1.13 (AU-2026-09-12-C). Ein Tag v1.12.0 wurde nie geschnitten; der
 # frühere Tag-Pin war nicht installierbar (T-20261114-821743984).
 ticket-routing = [
-    "ticket-master @ git+https://github.com/ellmos-ai/ticket-master@cc508b0a6ac4ff18ad5efdd869c7cc0f50dbf2cc",
+    "ticket-master @ git+https://github.com/open201miles/ticket-master@cc508b0a6ac4ff18ad5efdd869c7cc0f50dbf2cc",
 ]
 
 [project.scripts]
@@ -75,22 +75,22 @@ republica-transit = "system_gap_master.republica_transit:main"
 yard-instance-manager = "system_gap_master.instance_manager:main"
 
 [project.urls]
-Homepage = "https://github.com/ellmos-ai/system-gap-master#readme"
-Documentation = "https://github.com/ellmos-ai/system-gap-master/blob/main/PROTOCOL.md"
-Repository = "https://github.com/ellmos-ai/system-gap-master"
-Changelog = "https://github.com/ellmos-ai/system-gap-master/blob/main/CHANGELOG.md"
-"Bug Tracker" = "https://github.com/ellmos-ai/system-gap-master/issues"
-Security = "https://github.com/ellmos-ai/system-gap-master/blob/main/SECURITY.md"
-Contributing = "https://github.com/ellmos-ai/system-gap-master/blob/main/CONTRIBUTING.md"
-"Third-Party Licenses" = "https://github.com/ellmos-ai/system-gap-master/blob/main/THIRD_PARTY_LICENSES.md"
-"Third-Party Licenses (Text)" = "https://github.com/ellmos-ai/system-gap-master/blob/main/THIRD_PARTY_LICENSES.txt"
-"Plain-Text License" = "https://github.com/ellmos-ai/system-gap-master/blob/main/THIRD_PARTY_LICENSES.txt"
-"Level 1 SBOM" = "https://github.com/ellmos-ai/system-gap-master/blob/main/THIRD_PARTY_LICENSES.md"
-"Marketing Log" = "https://github.com/ellmos-ai/system-gap-master/blob/main/MARKETING-LOG.txt"
+Homepage = "https://github.com/open201miles/system-gap-master#readme"
+Documentation = "https://github.com/open201miles/system-gap-master/blob/main/PROTOCOL.md"
+Repository = "https://github.com/open201miles/system-gap-master"
+Changelog = "https://github.com/open201miles/system-gap-master/blob/main/CHANGELOG.md"
+"Bug Tracker" = "https://github.com/open201miles/system-gap-master/issues"
+Security = "https://github.com/open201miles/system-gap-master/blob/main/SECURITY.md"
+Contributing = "https://github.com/open201miles/system-gap-master/blob/main/CONTRIBUTING.md"
+"Third-Party Licenses" = "https://github.com/open201miles/system-gap-master/blob/main/THIRD_PARTY_LICENSES.md"
+"Third-Party Licenses (Text)" = "https://github.com/open201miles/system-gap-master/blob/main/THIRD_PARTY_LICENSES.txt"
+"Plain-Text License" = "https://github.com/open201miles/system-gap-master/blob/main/THIRD_PARTY_LICENSES.txt"
+"Level 1 SBOM" = "https://github.com/open201miles/system-gap-master/blob/main/THIRD_PARTY_LICENSES.md"
+"Marketing Log" = "https://github.com/open201miles/system-gap-master/blob/main/MARKETING-LOG.txt"
 "Parent Organization" = "https://github.com/ellmos-ai"
 "Umbrella Ecosystem" = "https://github.com/open-bricks"
-"LLM Ready" = "https://github.com/ellmos-ai/system-gap-master/blob/main/llms.txt"
-Notice = "https://github.com/ellmos-ai/system-gap-master/blob/main/NOTICE"
+"LLM Ready" = "https://github.com/open201miles/system-gap-master/blob/main/llms.txt"
+Notice = "https://github.com/open201miles/system-gap-master/blob/main/NOTICE"
 
 [tool.pytest.ini_options]
 minversion = "7.0"

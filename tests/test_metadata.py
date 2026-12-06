@@ -20,7 +20,7 @@ except ImportError:
 # measured for AU-2026-09-12-C. A tag pin is only valid once the tag exists: v1.12.0
 # was never cut, so the earlier tag pin could not be installed (T-20261114-821743984).
 TICKET_MASTER_REQUIREMENT = (
-    "ticket-master @ git+https://github.com/ellmos-ai/ticket-master@cc508b0a6ac4ff18ad5efdd869c7cc0f50dbf2cc"
+    "ticket-master @ git+https://github.com/open201miles/ticket-master@cc508b0a6ac4ff18ad5efdd869c7cc0f50dbf2cc"
 )
 
 
@@ -65,7 +65,7 @@ class MetadataParityTests(unittest.TestCase):
         self.assertIn("security@open-bricks.org", content)
         self.assertIn("security@ellmos.ai", content)
         self.assertIn("support@lukasgeiger.com", content)
-        self.assertIn("github.com/ellmos-ai/system-gap-master/security/advisories", content)
+        self.assertIn("github.com/open201miles/system-gap-master/security/advisories", content)
         self.assertIn("48 Stunden", content)
         self.assertIn("48 hours", content)
         self.assertIn("Unterstützte Versionen", content)
@@ -121,7 +121,7 @@ class MetadataParityTests(unittest.TestCase):
         self.assertIn("236 tests passed", content)
         self.assertIn("THIRD_PARTY_LICENSES.txt", content)
         self.assertIn("CONTRIBUTING.md", content)
-        self.assertIn("https://github.com/ellmos-ai/system-gap-master", content)
+        self.assertIn("https://github.com/open201miles/system-gap-master", content)
 
     def test_ci_workflow_integrity(self):
         ci_path = self.root / ".github" / "workflows" / "tests.yml"
@@ -178,7 +178,7 @@ class MetadataParityTests(unittest.TestCase):
         )
         self.assertTrue(TICKET_MASTER_REQUIREMENT.endswith("@cc508b0a6ac4ff18ad5efdd869c7cc0f50dbf2cc"),
                         "the exact provider pin must be the commit of the measured 1.12 seam")
-        self.assertIn("git+https://github.com/ellmos-ai/ticket-master",
+        self.assertIn("git+https://github.com/open201miles/ticket-master",
                       TICKET_MASTER_REQUIREMENT,
                       "own modules are pulled from a pinned source, never by bare name")
 
@@ -332,7 +332,7 @@ class MetadataParityTests(unittest.TestCase):
         data = tomllib.loads(pyproject_path.read_text(encoding="utf-8"))
         urls = data.get("project", {}).get("urls", {})
         self.assertIn("LLM Ready", urls)
-        self.assertEqual(urls["LLM Ready"], "https://github.com/ellmos-ai/system-gap-master/blob/main/llms.txt")
+        self.assertEqual(urls["LLM Ready"], "https://github.com/open201miles/system-gap-master/blob/main/llms.txt")
 
     def test_readme_target_personas_contract(self):
         en_readme = (self.root / "README.md").read_text(encoding="utf-8")
@@ -408,11 +408,11 @@ class MetadataParityTests(unittest.TestCase):
         self.assertIn("THIRD_PARTY_LICENSES.txt", license_files)
         urls = data["project"]["urls"]
         self.assertIn("Notice", urls)
-        self.assertEqual(urls["Notice"], "https://github.com/ellmos-ai/system-gap-master/blob/main/NOTICE")
+        self.assertEqual(urls["Notice"], "https://github.com/open201miles/system-gap-master/blob/main/NOTICE")
         self.assertIn("Third-Party Licenses (Text)", urls)
         self.assertEqual(
             urls["Third-Party Licenses (Text)"],
-            "https://github.com/ellmos-ai/system-gap-master/blob/main/THIRD_PARTY_LICENSES.txt",
+            "https://github.com/open201miles/system-gap-master/blob/main/THIRD_PARTY_LICENSES.txt",
         )
         pytest_opts = data.get("tool", {}).get("pytest", {}).get("ini_options", {})
         self.assertIn("norecursedirs", pytest_opts)
@@ -586,17 +586,17 @@ class MetadataParityTests(unittest.TestCase):
         self.assertIn("Contributing", urls)
         self.assertEqual(
             urls["Contributing"],
-            "https://github.com/ellmos-ai/system-gap-master/blob/main/CONTRIBUTING.md",
+            "https://github.com/open201miles/system-gap-master/blob/main/CONTRIBUTING.md",
         )
         self.assertIn("Plain-Text License", urls)
         self.assertEqual(
             urls["Plain-Text License"],
-            "https://github.com/ellmos-ai/system-gap-master/blob/main/THIRD_PARTY_LICENSES.txt",
+            "https://github.com/open201miles/system-gap-master/blob/main/THIRD_PARTY_LICENSES.txt",
         )
         self.assertIn("Level 1 SBOM", urls)
         self.assertEqual(
             urls["Level 1 SBOM"],
-            "https://github.com/ellmos-ai/system-gap-master/blob/main/THIRD_PARTY_LICENSES.md",
+            "https://github.com/open201miles/system-gap-master/blob/main/THIRD_PARTY_LICENSES.md",
         )
 
     def test_gitignore_extended_guards(self):
