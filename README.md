@@ -5,10 +5,10 @@
 
 [English](README.md) | [Deutsch](README_de.md)
 
-[![CI](https://github.com/ellmos-ai/system-gap-master/actions/workflows/tests.yml/badge.svg)](https://github.com/ellmos-ai/system-gap-master/actions/workflows/tests.yml)
+[![CI](https://github.com/open201miles/system-gap-master/actions/workflows/tests.yml/badge.svg)](https://github.com/open201miles/system-gap-master/actions/workflows/tests.yml)
 [![Version](https://img.shields.io/badge/version-1.6.1-blue.svg)](pyproject.toml)
 [![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue.svg)](https://www.python.org/)
-[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey.svg)](https://github.com/ellmos-ai/system-gap-master)
+[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey.svg)](https://github.com/open201miles/system-gap-master)
 [![Privacy](https://img.shields.io/badge/privacy-100%25%20Offline%20%7C%20Zero--Egress-brightgreen.svg)](SECURITY.md)
 [![Security](https://img.shields.io/badge/security-Local--First%20%7C%20Fail--Closed-green.svg)](SECURITY.md)
 [![Security SLA](https://img.shields.io/badge/security--sla-48h%20%7C%205d%20triage-blue.svg)](SECURITY.md)
@@ -18,7 +18,7 @@
 [![Level 1 SBOM: Plain Text](https://img.shields.io/badge/Level%201%20SBOM-Plain%20Text-blue.svg)](THIRD_PARTY_LICENSES.txt)
 [![Attribution: NOTICE](https://img.shields.io/badge/Attribution-NOTICE-blue.svg)](NOTICE)
 [![Contributing](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](CONTRIBUTING.md)
-[![Verified: 2026-10-01](https://img.shields.io/badge/Verified-2026--10--01-blue.svg)](https://github.com/ellmos-ai/system-gap-master)
+[![Verified: 2026-10-01](https://img.shields.io/badge/Verified-2026--10--01-blue.svg)](https://github.com/open201miles/system-gap-master)
 [![Marketing Log](https://img.shields.io/badge/marketing--log-active-orange.svg)](MARKETING-LOG.txt)
 [![Protocol](https://img.shields.io/badge/Protocol-Serverless%20Multi--Agent%20Sync-green.svg)](PROTOCOL.md)
 [![LLM Indexing](https://img.shields.io/badge/LLM%20Indexing-llms.txt-purple.svg)](llms.txt)
@@ -451,20 +451,20 @@ Use `--check` for a read-only preview. `snapshots/` and `CONFIG-STATE.md` are de
 
 | Tool | Ecosystem | Purpose |
 |------|-----------|---------|
-| [`sqlite-transit-sync`](https://github.com/ellmos-ai/sqlite-transit-sync) | `ellmos-ai` | Verified SQLite transport snapshots and safe cross-host database synchronization |
-| [`memoryhooker`](https://github.com/ellmos-ai/memoryhooker) | `ellmos-ai` | Hook-driven agent lifecycle and session memory orchestration |
-| [`workflowhooker`](https://github.com/ellmos-ai/workflowhooker) | `ellmos-ai` | Deterministic workflow execution hooks and lifecycle triggers |
-| [`system-explorer`](https://github.com/ellmos-ai/system-explorer) | `ellmos-ai` | Agent-centric capability discovery, receipts, and system introspection |
-| [`policy-registry`](https://github.com/ellmos-ai/policy-registry) | `ellmos-ai` | Machine-readable security policy registry and signed delegation verification |
+| [`sqlite-transit-sync`](https://github.com/open201miles/sqlite-transit-sync) | `ellmos-ai` | Verified SQLite transport snapshots and safe cross-host database synchronization |
+| [`memoryhooker`](https://github.com/open201miles/memoryhooker) | `ellmos-ai` | Hook-driven agent lifecycle and session memory orchestration |
+| [`workflowhooker`](https://github.com/open201miles/workflowhooker) | `ellmos-ai` | Deterministic workflow execution hooks and lifecycle triggers |
+| [`system-explorer`](https://github.com/open201miles/system-explorer) | `ellmos-ai` | Agent-centric capability discovery, receipts, and system introspection |
+| [`policy-registry`](https://github.com/open201miles/policy-registry) | `ellmos-ai` | Machine-readable security policy registry and signed delegation verification |
 | [`ellmos-delegation-authority`](https://github.com/ellmos-ai/ellmos-delegation-authority) | `ellmos-ai` | Cryptographic delegation authority and agent permission governance |
-| [`ellmos-controlcenter-mcp`](https://github.com/ellmos-ai/ellmos-controlcenter-mcp) | `ellmos-ai` | Central agent orchestration, skill routing, and MCP tool bundle management |
-| [`ellmos-filecommander-mcp`](https://github.com/ellmos-ai/ellmos-filecommander-mcp) | `ellmos-ai` | High-assurance filesystem operations and async background session manager |
-| [`ellmos-codecommander-mcp`](https://github.com/ellmos-ai/ellmos-codecommander-mcp) | `ellmos-ai` | Code intelligence, AST refactoring, and preview-safe structural editing |
-| [`n8n-manager-mcp`](https://github.com/ellmos-ai/n8n-manager-mcp) | `ellmos-ai` | Local n8n automation manager and safe workflow lifecycle controller |
+| [`ellmos-controlcenter-mcp`](https://github.com/open201miles/controlcenter-mcp) | `ellmos-ai` | Central agent orchestration, skill routing, and MCP tool bundle management |
+| [`ellmos-filecommander-mcp`](https://github.com/open201miles/filecommander-mcp) | `ellmos-ai` | High-assurance filesystem operations and async background session manager |
+| [`ellmos-codecommander-mcp`](https://github.com/open201miles/codecommander-mcp) | `ellmos-ai` | Code intelligence, AST refactoring, and preview-safe structural editing |
+| [`n8n-manager-mcp`](https://github.com/open201miles/n8n-manager-mcp) | `ellmos-ai` | Local n8n automation manager and safe workflow lifecycle controller |
 | [`lock-master`](https://github.com/dev-bricks/lock-master) | `dev-bricks` | Multi-agent distributed filesystem and resource locking |
 | [`ticket-master`](https://github.com/dev-bricks/ticket-master) | `dev-bricks` | File-based, agent-neutral issue and task tracking |
 | [`clutch`](https://github.com/dev-bricks/clutch) | `dev-bricks` | Transactional workspace state manager and staging barrier |
-| [`coma`](https://github.com/ellmos-ai/coma) | `ellmos-ai` | Central orchestration and multi-agent coordination master |
+| [`coma`](https://github.com/open201miles/coma) | `ellmos-ai` | Central orchestration and multi-agent coordination master |
 | [`safe-start-for-codex`](https://github.com/dev-bricks/safe-start-for-codex) | `dev-bricks` | Safe session bootstrap and preflight verification for AI agents |
 | [`DevCenter`](https://github.com/dev-bricks/DevCenter) | `dev-bricks` | Unified developer cockpit and workflow management hub |
 | [`CodeBox`](https://github.com/dev-bricks/CodeBox) | `dev-bricks` | Isolated sandbox execution for agent-generated code |
@@ -488,9 +488,9 @@ system-gap-master's niche: **multi-machine + multi-agent + serverless + plain fi
 
 system-gap-master is deliberately both: a standalone dev tool you can drop into any project, and a core module of the ellmos stack family.
 
-[agent-ops-stack](https://github.com/ellmos-ai/agent-ops-stack): its manifest lists this repository as module `sync-master`
+[agent-ops-stack](https://github.com/open201miles/agent-ops-stack): its manifest lists this repository as module `sync-master`
 (source: `dev-bricks/sync-master`, which redirects here; label: `file-sync`).
-Setup instructions are maintained here. Family/catalog: [ellmos-ai/stacks](https://github.com/ellmos-ai/stacks); org overview: [ellmos-ai](https://github.com/ellmos-ai).
+Setup instructions are maintained here. Family/catalog: [open201miles/stacks](https://github.com/open201miles/stacks); org overview: [ellmos-ai](https://github.com/ellmos-ai).
 Companion module for live SQLite state (role `sync.database`): [sqlite-transit-sync](https://github.com/dev-bricks/sqlite-transit-sync).
 
 ### Bundles and partners
