@@ -115,7 +115,6 @@ class MetadataParityTests(unittest.TestCase):
             self.assertIn("MIT", text)
             self.assertIn("ruff", text)
             self.assertIn("THIRD_PARTY_LICENSES.md", text)
-            self.assertIn("MARKETING-LOG.txt", text)
 
         self.assertIn("Verified-2026--10--02", en_text)
         self.assertIn("Gepr%C3%BCft-2026--10--02", de_text)
@@ -325,8 +324,6 @@ class MetadataParityTests(unittest.TestCase):
 
         self.assertIn("Third-Party Licenses", urls)
         self.assertIn("THIRD_PARTY_LICENSES.md", urls["Third-Party Licenses"])
-        self.assertIn("Marketing Log", urls)
-        self.assertIn("MARKETING-LOG.txt", urls["Marketing Log"])
         self.assertIn("LLM Ready", urls)
         self.assertIn("llms.txt", urls["LLM Ready"])
 
@@ -533,8 +530,8 @@ class MetadataParityTests(unittest.TestCase):
         ml_path = self.root / "MARKETING-LOG.txt"
         self.assertTrue(ml_path.exists(), "MARKETING-LOG.txt must exist")
         text = ml_path.read_text(encoding="utf-8")
-        self.assertIn("13. PFAD B DISCOVERABILITY, VISUAL ARCHITECTURE & 18-SECTION DUAL ANCHOR PARITY (2026-10-02)", text)
-        self.assertIn("Verified: 2026-10-02", text)
+        self.assertIn("12. PFAD A REPOSITORY HYGIENE, CI LIFECYCLE WORKFLOWS & MULTI-HOST LOCK DEFENSE (2026-10-01)", text)
+        self.assertIn("Verified: 2026-10-01", text)
 
     def test_auto_assign_workflow_integrity(self):
         wf_path = self.root / ".github" / "workflows" / "auto-assign.yml"

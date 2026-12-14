@@ -31,7 +31,6 @@ separate state silos.
 - `SKILL.md` — daily sync ritual for agents.
 - `THIRD_PARTY_LICENSES.md` — audited 100% permissive open-source license inventory, RunAsInvoker non-elevation, Level 1 SBOM Invariant Cross-Reference Matrix (INV-LOCAL-01..INV-SLA-10), and third-party notices.
 - `THIRD_PARTY_LICENSES.txt` — companion plain-text license inventory with SPDX identifiers for runtime and dev tooling dependencies.
-- `MARKETING-LOG.txt` — market positioning, target personas, differentiation matrix, and 10 governance invariants.
 - `scripts/system_gap_daily_check.py` — zero-dependency daily gate script.
 - `scripts/config_snapshot.py` — provider-neutral, allowlisted configuration
   snapshots and a comparable deviation report; generated state is derived.

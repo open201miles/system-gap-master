@@ -19,7 +19,6 @@
 [![Attribution: NOTICE](https://img.shields.io/badge/Attribution-NOTICE-blue.svg)](NOTICE)
 [![Contributing](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![Verified: 2026-10-02](https://img.shields.io/badge/Verified-2026--10--02-blue.svg)](https://github.com/open201miles/system-gap-master)
-[![Marketing Log](https://img.shields.io/badge/marketing--log-active-orange.svg)](MARKETING-LOG.txt)
 [![Protocol](https://img.shields.io/badge/Protocol-Serverless%20Multi--Agent%20Sync-green.svg)](PROTOCOL.md)
 [![LLM Indexing](https://img.shields.io/badge/LLM%20Indexing-llms.txt-purple.svg)](llms.txt)
 [![Ecosystem](https://img.shields.io/badge/Ecosystem-ELLMOS%20AI-blue)](https://github.com/ellmos-ai)
@@ -626,7 +625,6 @@ The authoritative bundle manifest defines membership, versions, profiles and pri
 - **[`llms.txt`](llms.txt)**: Fast-loading, token-efficient architectural context, core guarantees, and navigation indexes.
 - **[`PROTOCOL.md`](PROTOCOL.md)**: Full protocol specification, slot rules, and design rationale.
 - **[`SKILL.md`](SKILL.md)**: Agent-neutral operational skill for running the daily sync ritual.
-- **[`MARKETING-LOG.txt`](MARKETING-LOG.txt)**: Positioning baseline, target personas, differentiation matrix, and 10 governance invariants.
 
 ---
 

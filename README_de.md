@@ -19,7 +19,6 @@
 [![Attribution: NOTICE](https://img.shields.io/badge/Attribution-NOTICE-blue.svg)](NOTICE)
 [![Mitwirken](https://img.shields.io/badge/Mitwirken-willkommen-brightgreen.svg)](CONTRIBUTING.md)
 [![Geprüft: 2026-10-02](https://img.shields.io/badge/Gepr%C3%BCft-2026--10--02-blue.svg)](https://github.com/open201miles/system-gap-master)
-[![Marketing Log](https://img.shields.io/badge/Marketing--Log-aktiv-orange.svg)](MARKETING-LOG.txt)
 [![Protocol](https://img.shields.io/badge/Protokoll-Serverless%20Multi--Agent%20Sync-green.svg)](PROTOCOL.md)
 [![LLM Indexing](https://img.shields.io/badge/LLM%20Indexierung-llms.txt-purple.svg)](llms.txt)
 [![Ecosystem](https://img.shields.io/badge/Ökosystem-ELLMOS%20AI-blue)](https://github.com/ellmos-ai)
@@ -587,7 +586,6 @@ Für lokale KI-Agenten, RAG-Systeme und automatisierte Werkzeuge stehen maschine
 - **[`llms.txt`](llms.txt)**: Token-effiziente Architekturübersicht, Kernanweisungen und Navigationsindizes.
 - **[`PROTOCOL.md`](PROTOCOL.md)**: Vollständige Protokollspezifikation, Slot-Regeln und Designentscheidungen.
 - **[`SKILL.md`](SKILL.md)**: Agent-neutraler Skill zur Durchführung des täglichen Synchronisationsrituals.
-- **[`MARKETING-LOG.txt`](MARKETING-LOG.txt)**: Positionierung, Zielgruppen, Differenzierungsmatrix und Invarianten.
 
 ---
 

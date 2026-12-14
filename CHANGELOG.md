@@ -84,7 +84,7 @@ The version number 1.6.1 was set on 2026-09-12 but never tagged. The `v1.6.1` ta
 - **Verification Badges & LLM Context Synchronization:**
   - Refreshed bilingual verification badges in `README.md` and `README_de.md` to `Verified: 2026-09-28` / `Geprüft: 2026-09-28`.
   - Synchronized `llms.txt` verification timestamp to 2026-09-28 and added `THIRD_PARTY_LICENSES.txt` and Level 1 SBOM details.
-  - Appended Pfad B audit record Stand 2026-09-28 to `MARKETING-LOG.txt`.
+  - Appended Pfad B audit record Stand 2026-09-28 to the internal marketing log (no longer tracked).
 - **Contract Test Suite Expansion (`tests/test_metadata.py`):**
   - Added contract tests for plain-text licenses (`test_third_party_licenses_plain_text`), saturated PEP 621 keywords (`test_pep621_saturated_keywords`), 15-section dual reciprocal anchors (`test_dual_reciprocal_html_anchors_parity`), Level 1 SBOM matrix table parity (`test_level_1_sbom_invariant_matrix_parity`), and marketing log recency (`test_marketing_log_recency`).
 
@@ -107,7 +107,7 @@ The version number 1.6.1 was set on 2026-09-12 but never tagged. The `v1.6.1` ta
 - **Dokumentations- & Kontext-Parität:**
   - Synchronized `README.md` and `README_de.md` with links to `NOTICE`, statutory disclaimer (§ 521 BGB), and updated verification badges (`225 passed | 42 subtests`).
   - Updated `llms.txt` verification timestamp to 2026-09-21 and added `NOTICE` to primary files inventory.
-  - Added Pfad A hygiene entry to `MARKETING-LOG.txt`.
+  - Added Pfad A hygiene entry to the internal marketing log (no longer tracked).
 - **Vertragstest-Erweiterung & QA-Suite:**
   - Extended `tests/test_metadata.py` with 6 new contract tests (`test_notice_file_exists`, `test_stale_workflow_integrity`, `test_welcome_workflow_integrity`, `test_ci_least_privilege_permissions`, `test_pyproject_pep621_license_files_and_notice`, `test_gitignore_multihost_and_lock_guards`), raising the test suite to 225 passing tests (100% green offline).
 
@@ -135,7 +135,7 @@ The version number 1.6.1 was set on 2026-09-12 but never tagged. The `v1.6.1` ta
 - **10-Dimension Competitive Differentiation Matrix:** Documented architectural, conflict, resilience, gating, network, dependency, and licensing comparisons against raw cloud storage (OneDrive/Dropbox), Git-only workflows, and distributed message brokers (RabbitMQ/Kafka) in Section 1.
 - **German Legal Parity (§ 521 BGB Gefälligkeitsrecht):** Added statutory disclaimer under Section 15 of `README_de.md` limiting liability to intent and gross negligence for gratuitous open-source provision.
 - **Contract Test Suite Expansion:** Extended `tests/test_metadata.py` with 3 new contract tests (`test_readme_target_personas_contract`, `test_readme_differentiation_matrix_contract`, `test_bgb_521_disclaimer_contract`), raising total test suite coverage to 219 passed tests (100% green offline).
-- **Metadata & LLM Context Synchronization:** Synchronized `llms.txt` verification timestamp to 2026-09-19, updated test counts across all documentation and shields to `219 passed`, and documented Pfad B audit in `MARKETING-LOG.txt`.
+- **Metadata & LLM Context Synchronization:** Synchronized `llms.txt` verification timestamp to 2026-09-19, updated test counts across all documentation and shields to `219 passed`, and documented Pfad B audit in the internal marketing log (no longer tracked).
 
 ### Changed & Repository Hygiene (Pfad A Turnus-Hygiene)
 - **CI/CD Guardrail Hardening:** Added `timeout-minutes: 15` job guardrail to `.github/workflows/tests.yml` preventing hanging runner allocations across all matrix jobs (Ubuntu, Windows, macOS, Python 3.10-3.13). Standardized test execution command to `python -m pytest -ra -v`.
@@ -149,7 +149,7 @@ The version number 1.6.1 was set on 2026-09-12 but never tagged. The `v1.6.1` ta
 
 ### Added & Marketing Hardening (Pfad B Discoverability & Design)
 - **Third-Party Open-Source License Audit:** Created `THIRD_PARTY_LICENSES.md` auditing 100% permissive runtime dependencies (Python stdlib PSFL-2.0, `tomli` MIT), optional adapters (`paramiko` LGPL-2.1, `ticket-master` MIT), and developer tooling (`pytest` MIT, `ruff` MIT/Apache-2.0). Confirmed zero copyleft or AGPL constraints and unprivileged `RunAsInvoker` execution.
-- **Local Marketing & Strategy Baseline:** Created `MARKETING-LOG.txt` outlining target personas, high-intent bilingual search queries, competitive differentiation against cloud storage and queues, and ten core governance invariants (`INV-LOCAL-01` to `INV-SLA-10`).
+- **Local Marketing & Strategy Baseline:** Created an internal marketing log (no longer tracked) outlining target personas, high-intent bilingual search queries, competitive differentiation against cloud storage and queues, and ten core governance invariants (`INV-LOCAL-01` to `INV-SLA-10`).
 - **Standardized 15-Point Quick Navigation:** Structured `README.md` and `README_de.md` with identical 15-point quick navigation bars and anchors, bilingual badges (CI, Version, Python, Platform, Privacy, Security, Security SLA, Tests, Ruff, Third-Party Audited, Marketing Log, Protocol, LLM Indexing, Ecosystem, Umbrella, License).
 - **Governance & Runtime Invariants Matrix:** Documented the ten architectural invariants in both English and German README documentation, guaranteeing local-first privacy, machine-owned slot isolation, delete-after-read messaging, fail-closed locking, and dual security SLA (48h acknowledgment, 5-day triage commitment).
 - **Package Metadata Enrichment:** Added `Third-Party Licenses` and `Marketing Log` URLs under PEP 621 `[project.urls]` in `pyproject.toml`, and configured verbose test execution (`-ra -v`).
