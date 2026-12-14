@@ -29,6 +29,7 @@
 - **Contract Verification Suite Expansion (`tests/test_metadata.py`):**
   - Upgraded navigation tests to 18-point dual reciprocal anchors (`test_readme_18_point_navigation_parity`, `test_dual_reciprocal_html_anchors_parity`).
   - Added contract tests for ASCII four-view topology projection parity, Level 1 SBOM companion recency Stand 2026-10-02, CHANGELOG Pfad B entry recency, and PEP 621 URL endpoints.
+- **Review follow-up (#19, 2026-12-14):** View 4 of the ASCII topology (`README.md`, `README_de.md`) no longer claims an absolute zero-network boundary: local operations and the network-free planner make no network calls, and the opt-in SFTP executor is listed as a separate path that connects only for an explicitly granted transfer. Both READMEs now cite the same dated test count (236 tests, 42 subtests, 2026-10-02, as recorded in `llms.txt`) and mark it as historical. `test_ascii_four_view_topology_parity` checks both points.
 
 ## [1.6.1] - 2026-10-31
 

@@ -261,12 +261,13 @@ flowchart TD
   | - Fail-Closed-Parallelität (INV-FAIL-05): Kernel-basierte OS-Leases (Lockdatei)  |
   +----------------------------------------------------------------------------------+
                                            |
-                                           | (Air-Gap-Isolationsperimeter)
+                                           | (Local-First-Isolationsperimeter)
                                            v
-[SICHT 4: AIR-GAP-SICHERHEITSPERIMETER, RUNASINVOKER & ZERO-EGRESS-GRENZE]
+[SICHT 4: LOCAL-FIRST-PERIMETER, RUNASINVOKER & OPT-IN-SFTP-TRANSFERGRENZE]
   +----------------------------------------------------------------------------------+
   | Sicherheits-, Datenschutz- & Laufzeit-Isolations-Invarianten                     |
-  | - Local-First & Zero Egress (INV-LOCAL-01): 0 Netzwerkaufrufe, 0 Telemetrie      |
+  | - Local-First (INV-LOCAL-01): lokale Abläufe + netzfreier Planer, 0 Telemetrie   |
+  | - Opt-in-SFTP-Executor: eigener Pfad, verbindet nur bei erteiltem Transfer       |
   | - Null-Secrets-Regel (Regel 6): Zugangsdaten strikt hostlokal, niemals im Yard   |
   | - Permissiver Lizenz-Stack (INV-LIC-09): MIT-Lizenz, null AGPL / Copyleft-Taint  |
   | - Sicherheits-SLA (INV-SLA-10): verbindlich 48h Antwort / 5d Triage; § 521 BGB   |
@@ -610,7 +611,7 @@ ruff check .
 python -m compileall -q .
 ```
 
-Alle 236 Tests und 42 Subtests laufen vollständig offline ohne jegliche Netzwerkverbindung.
+In der in `llms.txt` festgehaltenen Prüfung vom 2026-10-02 liefen 236 Tests und 42 Subtests offline ohne Netzwerkzugriff erfolgreich durch. Das ist ein datierter historischer Stand; seither hinzugekommene Tests sind nicht mitgezählt.
 
 ---
 

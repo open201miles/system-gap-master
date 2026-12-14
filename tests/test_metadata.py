@@ -628,6 +628,17 @@ class MetadataParityTests(unittest.TestCase):
             self.assertIn(en_view_header, en_readme, f"{en_view_header} missing in README.md ASCII topology")
             self.assertIn(de_view_header, de_readme, f"{de_view_header} missing in README_de.md ASCII topology")
 
+        # The optional SFTP executor opens a network connection for a granted transfer,
+        # so the topology must not claim an absolute zero-network boundary (#19 review).
+        self.assertNotIn("0 network calls, 0 telemetry egress", en_readme)
+        self.assertNotIn("0 Netzwerkaufrufe, 0 Telemetrie", de_readme)
+        self.assertIn("Opt-in SFTP executor", en_readme)
+        self.assertIn("Opt-in-SFTP-Executor", de_readme)
+        # Both language versions cite the same dated test count (#19 review).
+        self.assertIn("236 tests and 42 subtests", en_readme)
+        self.assertIn("236 Tests und 42 Subtests", de_readme)
+        self.assertNotIn("225 test cases", en_readme)
+
     def test_level_1_sbom_re_audit_stand_20261002(self):
         txt_path = self.root / "THIRD_PARTY_LICENSES.txt"
         md_path = self.root / "THIRD_PARTY_LICENSES.md"

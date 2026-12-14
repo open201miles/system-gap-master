@@ -263,12 +263,13 @@ flowchart TD
   | - Fail-Closed Concurrency (INV-FAIL-05): kernel-backed OS leases (reconciler.lock)|
   +----------------------------------------------------------------------------------+
                                            |
-                                           | (air-gap isolation perimeter)
+                                           | (local-first isolation perimeter)
                                            v
-[VIEW 4: AIR-GAP DEFENSE PERIMETER, RUNASINVOKER & ZERO-EGRESS BOUNDARY]
+[VIEW 4: LOCAL-FIRST PERIMETER, RUNASINVOKER & OPT-IN SFTP TRANSFER BOUNDARY]
   +----------------------------------------------------------------------------------+
   | Security, Privacy & Runtime Isolation Invariants                                 |
-  | - Local-First & Zero Egress (INV-LOCAL-01): 0 network calls, 0 telemetry egress  |
+  | - Local-First (INV-LOCAL-01): local ops + network-free planner, 0 telemetry      |
+  | - Opt-in SFTP executor: separate path, connects only for a granted transfer      |
   | - Zero Secrets Rule (Rule 6): credentials stay strictly host-local, never in yard|
   | - Permissive License Stack (INV-LIC-09): MIT License, zero AGPL / copyleft taint |
   | - Security SLA (INV-SLA-10): binding 48h response / 5d triage; § 521 BGB notice  |
@@ -649,7 +650,7 @@ ruff check .
 python -m compileall -q .
 ```
 
-All 225 test cases and 42 subtests execute fully offline with zero external network connectivity.
+In the verification recorded in `llms.txt` (2026-10-02), 236 tests and 42 subtests passed offline without network access. This is a dated historical count; tests added since then are not included.
 
 ---
 
