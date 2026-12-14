@@ -25,7 +25,6 @@
 - **Badges, Verification & LLM RAG Context:**
   - Synchronized Shields.io verification badges across `README.md` and `README_de.md` to `Verified: 2026-10-02` / `Geprüft: 2026-10-02`.
   - Updated `llms.txt` Last-checked timestamp to `2026-10-02` and reflected 18-point navigation and 4-view topology.
-  - Recorded Section 13 audit entry in `MARKETING-LOG.txt` (Stand 2026-10-02).
 - **Contract Verification Suite Expansion (`tests/test_metadata.py`):**
   - Upgraded navigation tests to 18-point dual reciprocal anchors (`test_readme_18_point_navigation_parity`, `test_dual_reciprocal_html_anchors_parity`).
   - Added contract tests for ASCII four-view topology projection parity, Level 1 SBOM companion recency Stand 2026-10-02, CHANGELOG Pfad B entry recency, and PEP 621 URL endpoints.

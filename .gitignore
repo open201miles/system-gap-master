@@ -95,3 +95,6 @@ desktop.ini
 .DS_Store
 .idea/
 .vscode/
+
+# Internal working log, local-only; must never be tracked (GITHUB-POLICY)
+/MARKETING-LOG.txt
