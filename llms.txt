@@ -11,7 +11,7 @@ Ruff, pytest, unittest, and `compileall` passed cleanly on 2026-10-02.
 
 ## Canonical repository
 
-https://github.com/ellmos-ai/system-gap-master
+https://github.com/open201miles/system-gap-master
 
 ## Summary
 
@@ -35,6 +35,9 @@ separate state silos.
 - `scripts/system_gap_daily_check.py` — zero-dependency daily gate script.
 - `scripts/config_snapshot.py` — provider-neutral, allowlisted configuration
   snapshots and a comparable deviation report; generated state is derived.
+- `scripts/rulefile_mirror.py` and `docs/rulefile-mirror.md` — registry-driven,
+  one-way snapshots of local agent rule files into `agents/`, with drift check,
+  secret-format refusal, no-overwrite backups and a generated `RULEFILES.md`.
 - `system_gap_master/conflict_copy_reconciler.py` — policy-driven safe
   conflict-copy scan/plan/apply/verify/rollback API and CLI.
 - `docs/conflict-copy-reconciler.md` — merge classes, safety gates, owner
@@ -60,7 +63,9 @@ separate state silos.
   top-level inventory and non-mutating retention plan plus hash-bound
   plan/upgrade/rollback for declared template paths only.
 - `docs/instance-manager.md` — repository-to-yard ownership, migration,
-  idempotency, backup and rollback contract.
+  idempotency, backup and rollback contract, plus the read-only
+  `installer-handoff` partner export (`system_gap_master/installer_handoff.py`,
+  hash-pinned inputs, metadata only, never creates approvals or grants).
 - `schemas/trusted-peer-*.schema.json` — machine-readable registry,
   host-local policy and no-transfer receipt contracts.
 - `system_gap_master/yard_template/` — packaged, copy-ready yard skeleton.
@@ -101,6 +106,12 @@ separate state silos.
   does not stop the other. `republica_transit.py` only resolves where the
   R9 zone lives inside a given yard; encryption, publish/list/import and the
   sealed-envelope courier remain sqlite-transit-sync's responsibility.
+
+## Related projects
+
+- [agent-ops-stack](https://github.com/open201miles/agent-ops-stack): its manifest lists this repository as module `sync-master`
+  (source `dev-bricks/sync-master` redirects here; declared label `file-sync`).
+  Setup instructions remain in this repository.
 
 ## Search phrases
 

@@ -4,7 +4,7 @@
 
 ### Sicherheitslücken melden
 
-Bitte keine öffentlichen Issues für Sicherheitslücken eröffnen. Verwenden Sie bevorzugt das [GitHub Security Advisory Reporting](https://github.com/ellmos-ai/system-gap-master/security/advisories). Alternativ erreichen Sie das Sicherheitsteam direkt per E-Mail:
+Bitte keine öffentlichen Issues für Sicherheitslücken eröffnen. Verwenden Sie bevorzugt das [GitHub Security Advisory Reporting](https://github.com/open201miles/system-gap-master/security/advisories). Alternativ erreichen Sie das Sicherheitsteam direkt per E-Mail:
 - **Dachorganisation / Umbrella:** `security@open-bricks.org`
 - **E-Mail:** `security@ellmos.ai`
 - **Fallback / Maintainer:** `support@lukasgeiger.com` | `lukas@open-bricks.org`
@@ -37,7 +37,7 @@ Bitte keine öffentlichen Issues für Sicherheitslücken eröffnen. Verwenden Si
 
 ### Reporting a Vulnerability
 
-Please do not open public issues for security vulnerabilities. We strongly encourage reporting via [GitHub Security Advisories](https://github.com/ellmos-ai/system-gap-master/security/advisories). Alternatively, you can contact the security maintainers directly:
+Please do not open public issues for security vulnerabilities. We strongly encourage reporting via [GitHub Security Advisories](https://github.com/open201miles/system-gap-master/security/advisories). Alternatively, you can contact the security maintainers directly:
 - **Umbrella Organization:** `security@open-bricks.org`
 - **Email:** `security@ellmos.ai`
 - **Fallback / Maintainer:** `support@lukasgeiger.com` | `lukas@open-bricks.org`

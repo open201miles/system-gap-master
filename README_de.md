@@ -5,10 +5,10 @@
 
 [English](README.md) | [Deutsch](README_de.md)
 
-[![CI](https://github.com/ellmos-ai/system-gap-master/actions/workflows/tests.yml/badge.svg)](https://github.com/ellmos-ai/system-gap-master/actions/workflows/tests.yml)
+[![CI](https://github.com/open201miles/system-gap-master/actions/workflows/tests.yml/badge.svg)](https://github.com/open201miles/system-gap-master/actions/workflows/tests.yml)
 [![Version](https://img.shields.io/badge/Version-1.6.1-blue.svg)](pyproject.toml)
 [![Python](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue.svg)](https://www.python.org/)
-[![Platform](https://img.shields.io/badge/Plattform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey.svg)](https://github.com/ellmos-ai/system-gap-master)
+[![Platform](https://img.shields.io/badge/Plattform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey.svg)](https://github.com/open201miles/system-gap-master)
 [![Privacy](https://img.shields.io/badge/Privatsph%C3%A4re-100%25%20Offline%20%7C%20Zero--Egress-brightgreen.svg)](SECURITY.md)
 [![Security](https://img.shields.io/badge/Sicherheit-Local--First%20%7C%20Fail--Closed-green.svg)](SECURITY.md)
 [![Security SLA](https://img.shields.io/badge/Sicherheits--SLA-48h%20%7C%205d%20Triage-blue.svg)](SECURITY.md)
@@ -18,7 +18,7 @@
 [![Level 1 SBOM: Plain Text](https://img.shields.io/badge/Level%201%20SBOM-Plain%20Text-blue.svg)](THIRD_PARTY_LICENSES.txt)
 [![Attribution: NOTICE](https://img.shields.io/badge/Attribution-NOTICE-blue.svg)](NOTICE)
 [![Mitwirken](https://img.shields.io/badge/Mitwirken-willkommen-brightgreen.svg)](CONTRIBUTING.md)
-[![Geprüft: 2026-10-02](https://img.shields.io/badge/Gepr%C3%BCft-2026--10--02-blue.svg)](https://github.com/ellmos-ai/system-gap-master)
+[![Geprüft: 2026-10-02](https://img.shields.io/badge/Gepr%C3%BCft-2026--10--02-blue.svg)](https://github.com/open201miles/system-gap-master)
 [![Marketing Log](https://img.shields.io/badge/Marketing--Log-aktiv-orange.svg)](MARKETING-LOG.txt)
 [![Protocol](https://img.shields.io/badge/Protokoll-Serverless%20Multi--Agent%20Sync-green.svg)](PROTOCOL.md)
 [![LLM Indexing](https://img.shields.io/badge/LLM%20Indexierung-llms.txt-purple.svg)](llms.txt)
@@ -127,7 +127,7 @@ Teil der geräteübergreifenden Infrastruktur-Familie:
 | **Sicherer Reconciler** | Automatischer 3-Wege- & Append-Reconciler | Manuelle Dateibereinigung durch Nutzer | Manuelle Git-Konfliktmarker | Verworfene Nachrichten oder DLQ |
 | **Netzwerk-Ingress** | Keine eingehenden Ports erforderlich | Nur ausgehendes HTTPS | Nur ausgehendes SSH/HTTPS | Eingehende Ports zwingend nötig |
 | **Abhängigkeiten** | Keine externen Laufzeitabhängigkeiten | Schwerer proprietärer Sync-Client | Git-CLI / libgit2 | Broker-Daemon + Client-Treiber |
-| **Lizenzierung & Egress**| 100% Permissive MIT / Zero-Egress | Proprietäre Telemetrie | Open-source | Gemischt / Enterprise-Lizenzen |
+| **Lizenzierung & Egress**| MIT / standardmäßig lokal | Proprietäre Telemetrie | Open-source | Gemischt / Enterprise-Lizenzen |
 
 ---
 
@@ -294,7 +294,7 @@ yard-instance-manager upgrade --plan /host-local/review/yard-plan.json \
   --state-dir /host-local/system-gap-master-state
 ```
 
-Pläne, Quellen und Ziele werden vor jeder Mutation erneut kryptographisch per Hash geprüft. Aktualisierungen erhalten hostlokale Backups, ein Write-ahead-Journal, atomare Ersetzung und eine fortsetzbare Rollback-Operation. Ein wiederholter Apply eines unveränderten Plans ist ein echter No-op. Das paketierte Template ist der Standard; `--template-root` dient ausdrücklich geprüften Entwicklungstemplates. Lokal veränderte verwaltete Dateien blockieren den Lauf, statt überschrieben zu werden; `seed-once`-Dateien gehören nach ihrer Erzeugung der Instanz. Details stehen im [Instanz-Lebenszyklus-Vertrag](docs/instance-manager.md).
+Pläne, Quellen und Ziele werden vor jeder Mutation erneut kryptographisch per Hash geprüft. Aktualisierungen erhalten hostlokale Backups, ein Write-ahead-Journal, atomare Ersetzung und eine fortsetzbare Rollback-Operation. Ein wiederholter Apply eines unveränderten Plans ist ein echter No-op. Das paketierte Template ist der Standard; `--template-root` dient ausdrücklich geprüften Entwicklungstemplates. Lokal veränderte verwaltete Dateien blockieren den Lauf, statt überschrieben zu werden; `seed-once`-Dateien gehören nach ihrer Erzeugung der Instanz. Details stehen im [Instanz-Lebenszyklus-Vertrag](docs/instance-manager.md). Ein Partner- oder Installer-System kann mit `yard-instance-manager installer-handoff` eine schreibgeschützte, hashgebundene Yard-Zusammenfassung anfordern; sie enthält nur Metadaten und erteilt oder genehmigt nichts (siehe [Partner-Handoff](docs/instance-manager.md#partner-handoff-read-only), Abschnitt in englischer Sprache).
 
 ---
 
@@ -334,7 +334,7 @@ conflict-copy-reconciler canary
 <a id="ticket-routing-grenze"></a>
 ## 9. Ticket-Routing-Grenze
 
-Die optionale Integration `ticket-routing` verbindet `ticket-master` (auf die geprüfte Git-Quelle `v1.12.0` gepinnt statt über den Paketnamen bezogen) mit einem vorhandenen system-gap-Transport, ohne eine zweite Queue oder einen weiteren Lifecycle-Owner einzuführen. Die Kompatibilitätsgrenze des Adapters lautet `>=1.12,<1.13`; ticket-master erstellt und beendet den Vertrag, während system-gap-master nur den idempotenten Route-Intent validiert und diesen Payload an einen injizierten Transport-Callback übergibt. Eine Transportbestätigung zählt nie als Abschluss-Receipt. Details stehen im [Ticket-Route-Intent-Adaptervertrag](docs/ticket-route-intent-adapter_de.md).
+Die optionale Integration `ticket-routing` verbindet `ticket-master` (auf den geprüften Git-Commit `cc508b0`, ticket-master 1.12.0, gepinnt statt über den Paketnamen bezogen; ein Tag `v1.12.0` wurde nie geschnitten) mit einem vorhandenen system-gap-Transport, ohne eine zweite Queue oder einen weiteren Lifecycle-Owner einzuführen. Die Kompatibilitätsgrenze des Adapters lautet `>=1.12,<1.13`; ticket-master erstellt und beendet den Vertrag, während system-gap-master nur den idempotenten Route-Intent validiert und diesen Payload an einen injizierten Transport-Callback übergibt. Eine Transportbestätigung zählt nie als Abschluss-Receipt. Details stehen im [Ticket-Route-Intent-Adaptervertrag](docs/ticket-route-intent-adapter_de.md).
 
 ---
 
@@ -421,6 +421,7 @@ system_gap_master/yard_template/  Paketierte Yard-Vorlage:
   agents/  messages/  hosts/  _archive/   (jeweils mit Regel-README)
 scripts/system_gap_daily_check.py   Tages-Gate (check|mark), ohne externe Abhängigkeiten
 scripts/config_snapshot.py           Allowlist-basierte Konfigurations-Snapshots und Diff-Bericht
+scripts/rulefile_mirror.py           registerbasierte, einseitige Snapshots lokaler Agenten-Regeldateien mit Drift-Bericht (docs/rulefile-mirror.md, englisch)
 system_gap_master/conflict_copy_reconciler.py
                       Sichere Scan-, Plan-, Reconcile-, Verify- und Rollback-Engine
 system_gap_master/trusted_peer_paths.py
@@ -488,7 +489,7 @@ python scripts/config_snapshot.py all \
 
 | Invariante | Bezeichnung / Disziplin | Betriebliche Garantie | Durchsetzungsmechanismus |
 |:---|:---|:---|:---|
-| **INV-LOCAL-01** | **Local-First & Zero-Egress** | 100 % lokale Dateisystem-Operationen; keinerlei Cloud-Telemetry, Phone-Home oder externe Abhängigkeiten. | Keine ausgehenden Netzwerkaufrufe; isolierte lokale Pfadarithmetik. |
+| **INV-LOCAL-01** | **Local-First & standardmäßig ohne Netzwerkzugriff** | Die Dateisystem-Werkzeuge und die Planung für vertrauenswürdige Gegenstellen laufen lokal und kontaktieren keine Gegenstellen. | Die optionale [SFTP-Ausführung](docs/trusted-peer-sftp-executor_de.md) nutzt das Netzwerk für ausdrücklich autorisierte Übertragungen. |
 | **INV-SEC-02** | **Non-Elevation & Benutzermodus** | Läuft sicher im unprivilegierten Benutzerraum (`RunAsInvoker`) ohne Root- oder Administrator-Rechte. | Strikte Beschränkung auf Benutzerrechte und lokale Dateiberechtigungen. |
 | **INV-SLOT-03** | **Host-eigene Slot-Regel** | Jeder Rechner schreibt ausschließlich in seinen eigenen Slot (`hosts/<hostname>/`); fremde Slots sind schreibgeschützt. | Räumliche Dateitrennung verhindert Rechner-Konflikte konstruktionsbedingt. |
 | **INV-MSG-04** | **Delete-After-Read Nachrichten** | Rechnerübergreifende Nachrichten (`messages/to-<host>.md`) werden nach dem Lesen atomar gelöscht. | At-Most-Once-Verarbeitungsgarantie durch sofortiges Löschen beim Einlesen. |
@@ -512,20 +513,20 @@ python scripts/config_snapshot.py all \
 
 | Werkzeug | Ökosystem | Zweck & Funktion |
 |---|---|---|
-| [`sqlite-transit-sync`](https://github.com/ellmos-ai/sqlite-transit-sync) | `ellmos-ai` | Verifizierte SQLite-Transportsnapshots und sichere geräteübergreifende Datenbanksynchronisation |
-| [`memoryhooker`](https://github.com/ellmos-ai/memoryhooker) | `ellmos-ai` | Hook-basierte Lifecycle- und Session-Memory-Orchestrierung für KI-Agenten |
-| [`workflowhooker`](https://github.com/ellmos-ai/workflowhooker) | `ellmos-ai` | Deterministische Workflow-Ausführungshooks und Lifecycle-Trigger |
-| [`system-explorer`](https://github.com/ellmos-ai/system-explorer) | `ellmos-ai` | Agenten-zentrierte Entdeckung von Fähigkeiten, Belegen und System-Introspektion |
-| [`policy-registry`](https://github.com/ellmos-ai/policy-registry) | `ellmos-ai` | Maschinenlesbare Sicherheitsrichtlinien-Registry und Prüfung signierter Delegationen |
+| [`sqlite-transit-sync`](https://github.com/open201miles/sqlite-transit-sync) | `ellmos-ai` | Verifizierte SQLite-Transportsnapshots und sichere geräteübergreifende Datenbanksynchronisation |
+| [`memoryhooker`](https://github.com/open201miles/memoryhooker) | `ellmos-ai` | Hook-basierte Lifecycle- und Session-Memory-Orchestrierung für KI-Agenten |
+| [`workflowhooker`](https://github.com/open201miles/workflowhooker) | `ellmos-ai` | Deterministische Workflow-Ausführungshooks und Lifecycle-Trigger |
+| [`system-explorer`](https://github.com/open201miles/system-explorer) | `ellmos-ai` | Agenten-zentrierte Entdeckung von Fähigkeiten, Belegen und System-Introspektion |
+| [`policy-registry`](https://github.com/open201miles/policy-registry) | `ellmos-ai` | Maschinenlesbare Sicherheitsrichtlinien-Registry und Prüfung signierter Delegationen |
 | [`ellmos-delegation-authority`](https://github.com/ellmos-ai/ellmos-delegation-authority) | `ellmos-ai` | Kryptographische Delegationsautorität und Governance von Agentenrechten |
-| [`ellmos-controlcenter-mcp`](https://github.com/ellmos-ai/ellmos-controlcenter-mcp) | `ellmos-ai` | Zentrale Agenten-Orchestrierung, Skill-Routing und Verwaltung von MCP-Werkzeugbündeln |
-| [`ellmos-filecommander-mcp`](https://github.com/ellmos-ai/ellmos-filecommander-mcp) | `ellmos-ai` | Hochsichere Dateisystem-Operationen und asynchroner Sitzungsmanager |
-| [`ellmos-codecommander-mcp`](https://github.com/ellmos-ai/ellmos-codecommander-mcp) | `ellmos-ai` | Code-Intelligenz, AST-Refactoring und vorschau-sichere strukturelle Code-Bearbeitung |
-| [`n8n-manager-mcp`](https://github.com/ellmos-ai/n8n-manager-mcp) | `ellmos-ai` | Lokaler n8n-Automationsmanager und sichere Workflow-Lebenszyklus-Steuerung |
+| [`ellmos-controlcenter-mcp`](https://github.com/open201miles/controlcenter-mcp) | `ellmos-ai` | Zentrale Agenten-Orchestrierung, Skill-Routing und Verwaltung von MCP-Werkzeugbündeln |
+| [`ellmos-filecommander-mcp`](https://github.com/open201miles/filecommander-mcp) | `ellmos-ai` | Hochsichere Dateisystem-Operationen und asynchroner Sitzungsmanager |
+| [`ellmos-codecommander-mcp`](https://github.com/open201miles/codecommander-mcp) | `ellmos-ai` | Code-Intelligenz, AST-Refactoring und vorschau-sichere strukturelle Code-Bearbeitung |
+| [`n8n-manager-mcp`](https://github.com/open201miles/n8n-manager-mcp) | `ellmos-ai` | Lokaler n8n-Automationsmanager und sichere Workflow-Lebenszyklus-Steuerung |
 | [`lock-master`](https://github.com/dev-bricks/lock-master) | `dev-bricks` | Multi-Agenten verteiltes Dateisystem- und Ressourcensperrsystem |
 | [`ticket-master`](https://github.com/dev-bricks/ticket-master) | `dev-bricks` | Dateibasiertes, agenten-neutrales Aufgaben- und Ticket-Tracking |
 | [`clutch`](https://github.com/dev-bricks/clutch) | `dev-bricks` | Transaktionaler Workspace-Statusmanager und Staging-Barriere |
-| [`coma`](https://github.com/ellmos-ai/coma) | `ellmos-ai` | Zentrale Orchestrierung und Steuerungsinstanz für Multi-Agenten-Systeme |
+| [`coma`](https://github.com/open201miles/coma) | `ellmos-ai` | Zentrale Orchestrierung und Steuerungsinstanz für Multi-Agenten-Systeme |
 | [`safe-start-for-codex`](https://github.com/dev-bricks/safe-start-for-codex) | `dev-bricks` | Sicherer Session-Bootstrap und Preflight-Verifikation für KI-Agenten |
 | [`DevCenter`](https://github.com/dev-bricks/DevCenter) | `dev-bricks` | Vereinheitlichtes Entwickler-Cockpit und Workflow-Verwaltungszentrale |
 | [`CodeBox`](https://github.com/dev-bricks/CodeBox) | `dev-bricks` | Isolierte Sandbox-Ausführungsumgebung für agentengenerierten Code |
@@ -547,7 +548,10 @@ python scripts/config_snapshot.py all \
 
 system-gap-master ist beides: ein eigenständig nutzbares Entwicklungswerkzeug für beliebige Projekte und ein Kernmodul der ellmos-Stack-Familie.
 
-Kernmodul von [ellmos-ai/agent-ops-stack](https://github.com/ellmos-ai/agent-ops-stack) (Rolle `file-sync`); Familie/Katalog: [ellmos-ai/stacks](https://github.com/ellmos-ai/stacks); Organisationsübersicht: [ellmos-ai](https://github.com/ellmos-ai). Begleitmodul für Live-SQLite-Zustände (Rolle `sync.database`): [sqlite-transit-sync](https://github.com/dev-bricks/sqlite-transit-sync).
+[agent-ops-stack](https://github.com/open201miles/agent-ops-stack): Das Manifest führt dieses Repository als Modul `sync-master`
+(Quelle: `dev-bricks/sync-master`, die hierher weiterleitet; Label: `file-sync`).
+Die Einrichtung beschreiben die Anweisungen dieses Projekts. Familie/Katalog: [open201miles/stacks](https://github.com/open201miles/stacks); Organisationsübersicht: [ellmos-ai](https://github.com/ellmos-ai).
+Begleitmodul für Live-SQLite-Zustände (Rolle `sync.database`): [sqlite-transit-sync](https://github.com/dev-bricks/sqlite-transit-sync).
 
 ### Bundles und Partner
 

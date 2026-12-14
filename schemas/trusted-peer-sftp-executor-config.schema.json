@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ellmos-ai/system-gap-master/schemas/trusted-peer-sftp-executor-config.schema.json",
+  "$id": "https://github.com/open201miles/system-gap-master/schemas/trusted-peer-sftp-executor-config.schema.json",
   "title": "Host-local trusted-peer SFTP executor configuration",
   "type": "object",
   "additionalProperties": false,

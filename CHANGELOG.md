@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Fixed
+- **`ticket-routing` extra was not installable.** It pinned `ticket-master@v1.12.0`, but that tag was never cut (`git/refs/tags/v1.12.0` returns 404; `pip download` fails with `pathspec 'v1.12.0' did not match`). The pin now names commit `cc508b0`, the commit that set ticket-master `VERSION` 1.12.0 and exposes `create_routed_ticket`, `load_contract` and `build_route_intent`. Same compatibility boundary `>=1.12,<1.13`. Switch back to a tag pin once ticket-master cuts one after its release gate (T-20261114-821743984).
+
+### Added
+- **Rule-file mirror** (`scripts/rulefile_mirror.py`, `docs/rulefile-mirror.md`, `examples/rulefile-registry.example.json`): registry-driven, one-way snapshots of local agent rule files into the yard's `agents/` directory with a drift check (`check`, `mirror`, `report`, `all`), secret-format refusal, source size limit, no-overwrite backups, contained mirror paths and a generated `RULEFILES.md`. Exit codes: 0 ok, 1 error, 2 drift, 3 refused.
+
 ### Documentation, Discoverability & Visual Architecture (Pfad B Discoverability, 4-View Topology & 18-Section Parity - 2026-10-02)
 - **Visual 18-Section Navigation & Dual Reciprocal Anchors:**
   - Expanded bilingual documentation across `README.md` and `README_de.md` into 18 dedicated, synchronized sections.
@@ -23,6 +29,19 @@
 - **Contract Verification Suite Expansion (`tests/test_metadata.py`):**
   - Upgraded navigation tests to 18-point dual reciprocal anchors (`test_readme_18_point_navigation_parity`, `test_dual_reciprocal_html_anchors_parity`).
   - Added contract tests for ASCII four-view topology projection parity, Level 1 SBOM companion recency Stand 2026-10-02, CHANGELOG Pfad B entry recency, and PEP 621 URL endpoints.
+
+## [1.6.1] - 2026-10-31
+
+The version number 1.6.1 was set on 2026-09-12 but never tagged. The `v1.6.1` tag is created on `main` after this section is merged and covers everything on `main` since the `v1.6.0` tag, including the section `1.6.1-prep` below.
+
+### Added
+- **Read-only partner handoff** (`yard-instance-manager installer-handoff`, `system_gap_master/installer_handoff.py`, #13): hash-pinned inputs, metadata-only yard summary, never creates approvals or grants. Documented in `docs/instance-manager.md`, both READMEs and `llms.txt`.
+- **Bounded message-route-intent v1 handoff** added to the existing ticket-route adapter (`system_gap_master/ticket_route_adapter.py`, `docs/ticket-route-intent-adapter.md`; #15).
+
+### Notes
+- The yard instance manager, the packaged yard template and the ticket-route adapter were already part of the `v1.6.0` tag (2026-09-03); this release adds to them.
+- The fixes #11 and #12 are listed under `1.6.1-prep` below. Entries from #10 onwards that are listed under `1.6.0 - 2026-09-11` were merged after the `v1.6.0` tag (2026-09-03); the section dates were not changed.
+- `1.6.1` carries two small features under a patch number because the version number was frozen while development continued. Earlier changelog sections of this line follow unchanged.
 
 ### Repository Hygiene, CI Lifecycle Workflows & Multi-Host Lock Defense (Pfad A Turnus-Hygiene - 2026-10-01)
 - **CI/CD Lifecycle Automation & Workflow Hardening:**
@@ -108,7 +127,7 @@
   `ellmos-module.v2.json` and both READMEs carry the same requirement, so the
   declaration does not exist in three contradicting spellings.
 
-## [1.6.1] - 2026-09-12
+## [1.6.1-prep] - 2026-09-12
 
 ### Documentation & Discoverability Parity (Pfad B Discoverability, Legal Parity & Dual Anchors - 2026-09-19)
 - **Bilingual Dual Reciprocal HTML Anchors:** Enhanced all 15 sections across both `README.md` and `README_de.md` with explicit dual reciprocal HTML anchors (`<a id="1-core-principles--yard-architecture"></a><a id="core-principles--yard-architecture"></a><a id="1-kernprinzipien--yard-architektur"></a><a id="kernprinzipien--yard-architektur"></a>`) and numbered headings, ensuring bidirectional jump parity between languages and documentation anchors.
