@@ -24,6 +24,14 @@ TICKET_MASTER_REQUIREMENT = (
 )
 
 
+# MARKETING-LOG.txt is an internal working log: untracked and gitignored, so it exists
+# only on the maintainer's machine. Tests that read it run only where it is present.
+MARKETING_LOG = Path(__file__).resolve().parent.parent / "MARKETING-LOG.txt"
+local_only_marketing_log = unittest.skipUnless(
+    MARKETING_LOG.is_file(), "MARKETING-LOG.txt is local-only (untracked)"
+)
+
+
 class MetadataParityTests(unittest.TestCase):
     def setUp(self):
         self.root = Path(__file__).resolve().parent.parent
@@ -107,17 +115,16 @@ class MetadataParityTests(unittest.TestCase):
             self.assertIn("MIT", text)
             self.assertIn("ruff", text)
             self.assertIn("THIRD_PARTY_LICENSES.md", text)
-            self.assertIn("MARKETING-LOG.txt", text)
 
-        self.assertIn("Verified-2026--10--01", en_text)
-        self.assertIn("Gepr%C3%BCft-2026--10--01", de_text)
+        self.assertIn("Verified-2026--10--02", en_text)
+        self.assertIn("Gepr%C3%BCft-2026--10--02", de_text)
 
     def test_llms_txt_presence(self):
         llms_path = self.root / "llms.txt"
         self.assertTrue(llms_path.exists(), "llms.txt must exist")
         content = llms_path.read_text(encoding="utf-8")
         self.assertIn("system-gap-master", content)
-        self.assertIn("Last-checked: 2026-10-01", content)
+        self.assertIn("Last-checked: 2026-10-02", content)
         self.assertIn("236 tests passed", content)
         self.assertIn("THIRD_PARTY_LICENSES.txt", content)
         self.assertIn("CONTRIBUTING.md", content)
@@ -228,7 +235,7 @@ class MetadataParityTests(unittest.TestCase):
         self.assertIn("flowchart TD", de_text)
         self.assertIn("sequenceDiagram", de_text)
 
-    def test_readme_15_point_navigation_parity(self):
+    def test_readme_18_point_navigation_parity(self):
         en_readme = self.root / "README.md"
         de_readme = self.root / "README_de.md"
         en_text = en_readme.read_text(encoding="utf-8")
@@ -237,8 +244,8 @@ class MetadataParityTests(unittest.TestCase):
         en_nav_items = re.findall(r"^(\d+)\.\s+\[([^\]]+)\]\(#([^\)]+)\)", en_text, re.MULTILINE)
         de_nav_items = re.findall(r"^(\d+)\.\s+\[([^\]]+)\]\(#([^\)]+)\)", de_text, re.MULTILINE)
 
-        self.assertEqual(len(en_nav_items), 15, f"Expected 15 items in README.md navigation, got {len(en_nav_items)}")
-        self.assertEqual(len(de_nav_items), 15, f"Expected 15 items in README_de.md navigation, got {len(de_nav_items)}")
+        self.assertEqual(len(en_nav_items), 18, f"Expected 18 items in README.md navigation, got {len(en_nav_items)}")
+        self.assertEqual(len(de_nav_items), 18, f"Expected 18 items in README_de.md navigation, got {len(de_nav_items)}")
 
         for i, (num, title, _anchor) in enumerate(en_nav_items, start=1):
             self.assertEqual(int(num), i)
@@ -256,6 +263,7 @@ class MetadataParityTests(unittest.TestCase):
                 f"Heading for '{title}' not found in README_de.md",
             )
 
+    @local_only_marketing_log
     def test_governance_invariants_parity(self):
         en_readme = (self.root / "README.md").read_text(encoding="utf-8")
         de_readme = (self.root / "README_de.md").read_text(encoding="utf-8")
@@ -296,6 +304,7 @@ class MetadataParityTests(unittest.TestCase):
         self.assertIn("pytest", text)
         self.assertIn("ruff", text)
 
+    @local_only_marketing_log
     def test_marketing_log_contract(self):
         ml_path = self.root / "MARKETING-LOG.txt"
         self.assertTrue(ml_path.exists(), "MARKETING-LOG.txt must exist")
@@ -315,8 +324,6 @@ class MetadataParityTests(unittest.TestCase):
 
         self.assertIn("Third-Party Licenses", urls)
         self.assertIn("THIRD_PARTY_LICENSES.md", urls["Third-Party Licenses"])
-        self.assertIn("Marketing Log", urls)
-        self.assertIn("MARKETING-LOG.txt", urls["Marketing Log"])
         self.assertIn("LLM Ready", urls)
         self.assertIn("llms.txt", urls["LLM Ready"])
 
@@ -334,6 +341,7 @@ class MetadataParityTests(unittest.TestCase):
         self.assertIn("LLM Ready", urls)
         self.assertEqual(urls["LLM Ready"], "https://github.com/open201miles/system-gap-master/blob/main/llms.txt")
 
+    @local_only_marketing_log
     def test_readme_target_personas_contract(self):
         en_readme = (self.root / "README.md").read_text(encoding="utf-8")
         de_readme = (self.root / "README_de.md").read_text(encoding="utf-8")
@@ -483,7 +491,7 @@ class MetadataParityTests(unittest.TestCase):
         en_readme = (self.root / "README.md").read_text(encoding="utf-8")
         de_readme = (self.root / "README_de.md").read_text(encoding="utf-8")
 
-        for sec_num in range(1, 16):
+        for sec_num in range(1, 19):
             sec_id = f"sec-{sec_num:02d}"
             anchor_tag = f'<a id="{sec_id}"></a>'
             self.assertIn(anchor_tag, en_readme, f"{anchor_tag} missing in README.md")
@@ -517,6 +525,7 @@ class MetadataParityTests(unittest.TestCase):
                 f"Invariant {inv} not verified in Level 1 SBOM table",
             )
 
+    @local_only_marketing_log
     def test_marketing_log_recency(self):
         ml_path = self.root / "MARKETING-LOG.txt"
         self.assertTrue(ml_path.exists(), "MARKETING-LOG.txt must exist")
@@ -617,6 +626,65 @@ class MetadataParityTests(unittest.TestCase):
         self.assertIn("desktop.ini", content)
         self.assertIn("ehthumbs.db", content)
         self.assertIn("*.swo", content)
+
+    def test_ascii_four_view_topology_parity(self):
+        en_readme = (self.root / "README.md").read_text(encoding="utf-8")
+        de_readme = (self.root / "README_de.md").read_text(encoding="utf-8")
+
+        for view_num in range(1, 5):
+            en_view_header = f"[VIEW {view_num}:"
+            de_view_header = f"[SICHT {view_num}:"
+            self.assertIn(en_view_header, en_readme, f"{en_view_header} missing in README.md ASCII topology")
+            self.assertIn(de_view_header, de_readme, f"{de_view_header} missing in README_de.md ASCII topology")
+
+        # The optional SFTP executor opens a network connection for a granted transfer,
+        # so the topology must not claim an absolute zero-network boundary (#19 review).
+        self.assertNotIn("0 network calls, 0 telemetry egress", en_readme)
+        self.assertNotIn("0 Netzwerkaufrufe, 0 Telemetrie", de_readme)
+        self.assertIn("Opt-in SFTP executor", en_readme)
+        self.assertIn("Opt-in-SFTP-Executor", de_readme)
+        # Both language versions cite the same dated test count (#19 review).
+        self.assertIn("236 tests and 42 subtests", en_readme)
+        self.assertIn("236 Tests und 42 Subtests", de_readme)
+        self.assertNotIn("225 test cases", en_readme)
+
+    def test_level_1_sbom_re_audit_stand_20261002(self):
+        txt_path = self.root / "THIRD_PARTY_LICENSES.txt"
+        md_path = self.root / "THIRD_PARTY_LICENSES.md"
+        self.assertTrue(txt_path.exists(), "THIRD_PARTY_LICENSES.txt must exist")
+        self.assertTrue(md_path.exists(), "THIRD_PARTY_LICENSES.md must exist")
+
+        txt_content = txt_path.read_text(encoding="utf-8")
+        md_content = md_path.read_text(encoding="utf-8")
+        self.assertIn("Audited: 2026-10-02", txt_content)
+        self.assertIn("Audited:** 2026-10-02", md_content)
+
+    def test_changelog_pfad_b_currency_20261002(self):
+        changelog_path = self.root / "CHANGELOG.md"
+        self.assertTrue(changelog_path.exists(), "CHANGELOG.md must exist")
+        content = changelog_path.read_text(encoding="utf-8")
+        self.assertIn("## [Unreleased]", content)
+        self.assertIn("2026-10-02", content)
+        self.assertIn("Pfad B", content)
+
+    def test_pep621_sbom_text_url(self):
+        pyproject_path = self.root / "pyproject.toml"
+        self.assertTrue(pyproject_path.exists(), "pyproject.toml must exist")
+        data = tomllib.loads(pyproject_path.read_text(encoding="utf-8"))
+        urls = data.get("project", {}).get("urls", {})
+        self.assertIn("Level 1 SBOM (Text)", urls)
+        self.assertEqual(
+            urls["Level 1 SBOM (Text)"],
+            "https://github.com/open201miles/system-gap-master/blob/main/THIRD_PARTY_LICENSES.txt",
+        )
+
+    def test_package_version_strictly_frozen_1_6_1(self):
+        pyproject_path = self.root / "pyproject.toml"
+        self.assertTrue(pyproject_path.exists(), "pyproject.toml must exist")
+        data = tomllib.loads(pyproject_path.read_text(encoding="utf-8"))
+        pyproject_version = data.get("project", {}).get("version")
+        self.assertEqual(pyproject_version, "1.6.1", "Version must be strictly frozen at 1.6.1 (T-20260920-167562623)")
+        self.assertEqual(system_gap_master.__version__, "1.6.1", "Package __version__ must be 1.6.1")
 
 
 if __name__ == "__main__":

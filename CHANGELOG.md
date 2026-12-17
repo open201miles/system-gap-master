@@ -8,6 +8,28 @@
 ### Added
 - **Rule-file mirror** (`scripts/rulefile_mirror.py`, `docs/rulefile-mirror.md`, `examples/rulefile-registry.example.json`): registry-driven, one-way snapshots of local agent rule files into the yard's `agents/` directory with a drift check (`check`, `mirror`, `report`, `all`), secret-format refusal, source size limit, no-overwrite backups, contained mirror paths and a generated `RULEFILES.md`. Exit codes: 0 ok, 1 error, 2 drift, 3 refused.
 
+### Documentation, Discoverability & Visual Architecture (Pfad B Discoverability, 4-View Topology & 18-Section Parity - 2026-10-02)
+- **Visual 18-Section Navigation & Dual Reciprocal Anchors:**
+  - Expanded bilingual documentation across `README.md` and `README_de.md` into 18 dedicated, synchronized sections.
+  - Implemented reciprocal dual HTML anchors (`<a id="sec-01"></a>` through `<a id="sec-18"></a>`) alongside descriptive slug anchors for deep linking and direct navigation parity between English and German versions.
+- **ASCII Four-View Architectural Topology Projection (Section 06):**
+  - Designed and embedded the full ASCII Four-View Architectural Topology projection in Section 06 across both `README.md` (`VIEW 1` to `VIEW 4`) and `README_de.md` (`SICHT 1` to `SICHT 4`).
+  - Projection formalizes caller runtimes/CLI entrypoints (View 1), sovereign engine & orchestrator (View 2), runtime persistence, yard slots & transit ledgers (View 3), and air-gap defense perimeter with `RunAsInvoker` & zero-egress boundaries (View 4).
+- **Target Personas & SEO Discoverability (Section 02):**
+  - Structured dedicated Section 02 addressing target personas `[PERSONA-01]` through `[PERSONA-04]` and bilingual high-intent SEO queries.
+- **Level 1 SBOM & Plain-Text Transparency Re-Audit:**
+  - Re-audited `THIRD_PARTY_LICENSES.md` and companion `THIRD_PARTY_LICENSES.txt` (Stand 2026-10-02) verifying all 10 governance invariants (`INV-LOCAL-01` to `INV-SLA-10`) with `VERIFIED` status, unprivileged `RunAsInvoker` guarantee, zero-copyleft runtime isolation, and reciprocal cross-links.
+- **PEP 621 Metadata Alignment (`pyproject.toml`):**
+  - Registered `"Level 1 SBOM (Text)"` endpoint in `[project.urls]`.
+  - Preserved strictly frozen release version `1.6.1` per `T-20260920-167562623` (zero version diffs).
+- **Badges, Verification & LLM RAG Context:**
+  - Synchronized Shields.io verification badges across `README.md` and `README_de.md` to `Verified: 2026-10-02` / `Geprüft: 2026-10-02`.
+  - Updated `llms.txt` Last-checked timestamp to `2026-10-02` and reflected 18-point navigation and 4-view topology.
+- **Contract Verification Suite Expansion (`tests/test_metadata.py`):**
+  - Upgraded navigation tests to 18-point dual reciprocal anchors (`test_readme_18_point_navigation_parity`, `test_dual_reciprocal_html_anchors_parity`).
+  - Added contract tests for ASCII four-view topology projection parity, Level 1 SBOM companion recency Stand 2026-10-02, CHANGELOG Pfad B entry recency, and PEP 621 URL endpoints.
+- **Review follow-up (#19, 2026-12-14):** View 4 of the ASCII topology (`README.md`, `README_de.md`) no longer claims an absolute zero-network boundary: local operations and the network-free planner make no network calls, and the opt-in SFTP executor is listed as a separate path that connects only for an explicitly granted transfer. Both READMEs now cite the same dated test count (236 tests, 42 subtests, 2026-10-02, as recorded in `llms.txt`) and mark it as historical. `test_ascii_four_view_topology_parity` checks both points.
+
 ## [1.6.1] - 2026-10-31
 
 The version number 1.6.1 was set on 2026-09-12 but never tagged. The `v1.6.1` tag is created on `main` after this section is merged and covers everything on `main` since the `v1.6.0` tag, including the section `1.6.1-prep` below.
@@ -62,7 +84,7 @@ The version number 1.6.1 was set on 2026-09-12 but never tagged. The `v1.6.1` ta
 - **Verification Badges & LLM Context Synchronization:**
   - Refreshed bilingual verification badges in `README.md` and `README_de.md` to `Verified: 2026-09-28` / `Geprüft: 2026-09-28`.
   - Synchronized `llms.txt` verification timestamp to 2026-09-28 and added `THIRD_PARTY_LICENSES.txt` and Level 1 SBOM details.
-  - Appended Pfad B audit record Stand 2026-09-28 to `MARKETING-LOG.txt`.
+  - Appended Pfad B audit record Stand 2026-09-28 to the internal marketing log (no longer tracked).
 - **Contract Test Suite Expansion (`tests/test_metadata.py`):**
   - Added contract tests for plain-text licenses (`test_third_party_licenses_plain_text`), saturated PEP 621 keywords (`test_pep621_saturated_keywords`), 15-section dual reciprocal anchors (`test_dual_reciprocal_html_anchors_parity`), Level 1 SBOM matrix table parity (`test_level_1_sbom_invariant_matrix_parity`), and marketing log recency (`test_marketing_log_recency`).
 
@@ -85,7 +107,7 @@ The version number 1.6.1 was set on 2026-09-12 but never tagged. The `v1.6.1` ta
 - **Dokumentations- & Kontext-Parität:**
   - Synchronized `README.md` and `README_de.md` with links to `NOTICE`, statutory disclaimer (§ 521 BGB), and updated verification badges (`225 passed | 42 subtests`).
   - Updated `llms.txt` verification timestamp to 2026-09-21 and added `NOTICE` to primary files inventory.
-  - Added Pfad A hygiene entry to `MARKETING-LOG.txt`.
+  - Added Pfad A hygiene entry to the internal marketing log (no longer tracked).
 - **Vertragstest-Erweiterung & QA-Suite:**
   - Extended `tests/test_metadata.py` with 6 new contract tests (`test_notice_file_exists`, `test_stale_workflow_integrity`, `test_welcome_workflow_integrity`, `test_ci_least_privilege_permissions`, `test_pyproject_pep621_license_files_and_notice`, `test_gitignore_multihost_and_lock_guards`), raising the test suite to 225 passing tests (100% green offline).
 
@@ -113,7 +135,7 @@ The version number 1.6.1 was set on 2026-09-12 but never tagged. The `v1.6.1` ta
 - **10-Dimension Competitive Differentiation Matrix:** Documented architectural, conflict, resilience, gating, network, dependency, and licensing comparisons against raw cloud storage (OneDrive/Dropbox), Git-only workflows, and distributed message brokers (RabbitMQ/Kafka) in Section 1.
 - **German Legal Parity (§ 521 BGB Gefälligkeitsrecht):** Added statutory disclaimer under Section 15 of `README_de.md` limiting liability to intent and gross negligence for gratuitous open-source provision.
 - **Contract Test Suite Expansion:** Extended `tests/test_metadata.py` with 3 new contract tests (`test_readme_target_personas_contract`, `test_readme_differentiation_matrix_contract`, `test_bgb_521_disclaimer_contract`), raising total test suite coverage to 219 passed tests (100% green offline).
-- **Metadata & LLM Context Synchronization:** Synchronized `llms.txt` verification timestamp to 2026-09-19, updated test counts across all documentation and shields to `219 passed`, and documented Pfad B audit in `MARKETING-LOG.txt`.
+- **Metadata & LLM Context Synchronization:** Synchronized `llms.txt` verification timestamp to 2026-09-19, updated test counts across all documentation and shields to `219 passed`, and documented Pfad B audit in the internal marketing log (no longer tracked).
 
 ### Changed & Repository Hygiene (Pfad A Turnus-Hygiene)
 - **CI/CD Guardrail Hardening:** Added `timeout-minutes: 15` job guardrail to `.github/workflows/tests.yml` preventing hanging runner allocations across all matrix jobs (Ubuntu, Windows, macOS, Python 3.10-3.13). Standardized test execution command to `python -m pytest -ra -v`.
@@ -127,7 +149,7 @@ The version number 1.6.1 was set on 2026-09-12 but never tagged. The `v1.6.1` ta
 
 ### Added & Marketing Hardening (Pfad B Discoverability & Design)
 - **Third-Party Open-Source License Audit:** Created `THIRD_PARTY_LICENSES.md` auditing 100% permissive runtime dependencies (Python stdlib PSFL-2.0, `tomli` MIT), optional adapters (`paramiko` LGPL-2.1, `ticket-master` MIT), and developer tooling (`pytest` MIT, `ruff` MIT/Apache-2.0). Confirmed zero copyleft or AGPL constraints and unprivileged `RunAsInvoker` execution.
-- **Local Marketing & Strategy Baseline:** Created `MARKETING-LOG.txt` outlining target personas, high-intent bilingual search queries, competitive differentiation against cloud storage and queues, and ten core governance invariants (`INV-LOCAL-01` to `INV-SLA-10`).
+- **Local Marketing & Strategy Baseline:** Created an internal marketing log (no longer tracked) outlining target personas, high-intent bilingual search queries, competitive differentiation against cloud storage and queues, and ten core governance invariants (`INV-LOCAL-01` to `INV-SLA-10`).
 - **Standardized 15-Point Quick Navigation:** Structured `README.md` and `README_de.md` with identical 15-point quick navigation bars and anchors, bilingual badges (CI, Version, Python, Platform, Privacy, Security, Security SLA, Tests, Ruff, Third-Party Audited, Marketing Log, Protocol, LLM Indexing, Ecosystem, Umbrella, License).
 - **Governance & Runtime Invariants Matrix:** Documented the ten architectural invariants in both English and German README documentation, guaranteeing local-first privacy, machine-owned slot isolation, delete-after-read messaging, fail-closed locking, and dual security SLA (48h acknowledgment, 5-day triage commitment).
 - **Package Metadata Enrichment:** Added `Third-Party Licenses` and `Marketing Log` URLs under PEP 621 `[project.urls]` in `pyproject.toml`, and configured verbose test execution (`-ra -v`).
