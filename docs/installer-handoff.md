@@ -1,5 +1,7 @@
 # Read-only Installer partner handoff
 
+[English](installer-handoff.md) | [Deutsch](installer-handoff_de.md)
+
 `yard-instance-manager installer-handoff` exports `system-gap.installer-export.v1`
 to stdout. Its `handoff` and `sync_evidence` objects are the existing canonical
 Installer partner inputs. No source, yard, target, approval or grant is written.

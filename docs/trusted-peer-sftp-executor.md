@@ -1,5 +1,7 @@
 # Trusted-peer SFTP executor
 
+[English](trusted-peer-sftp-executor.md) | [Deutsch](trusted-peer-sftp-executor_de.md)
+
 The `trusted-peer-paths` CLI remains a network-free metadata planner. The
 optional `trusted-peer-sftp-executor` is the separately reviewed execution
 boundary for a single ordinary file. Installing or configuring it does not

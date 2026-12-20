@@ -1,5 +1,7 @@
 # Agent-Tunnel — Benennung und Protokoll-Familie (nutzerneutral)
 
+[English](agent-tunnel_en.md) | [Deutsch](agent-tunnel.md)
+
 > Benennungs-Entscheid 2026-07-31 (User): die Trusted-Peer-Transportschicht
 > und ihre Nutzung bekommen eine eigene, einheitliche Namensfamilie.
 > Diese Datei ist die kanonische Referenz dafür.

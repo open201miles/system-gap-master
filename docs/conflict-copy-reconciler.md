@@ -1,5 +1,7 @@
 # Conflict-copy reconciler
 
+[English](conflict-copy-reconciler.md) | [Deutsch](conflict-copy-reconciler_de.md)
+
 `conflict-copy-reconciler` is the single user-neutral mutation engine for
 sync-provider conflict copies. Desktop-agent automations and host schedulers
 are adapters: they may discover, plan, observe and request a takeover, but

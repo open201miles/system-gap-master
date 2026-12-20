@@ -27,27 +27,27 @@ separate state silos.
 - `README_de.md` — vollständige deutsche Dokumentation, 18-Punkte-Navigation, 4-Sichten-Topologie & Schnellstart.
 - `CONTRIBUTING.md` — bilingual development guidelines, Plan D architecture, quality gates, and invariant compliance.
 - `NOTICE` — canonical open-source copyright attribution and open-bricks umbrella declaration.
-- `PROTOCOL.md` — full protocol and design rationale.
-- `SKILL.md` — daily sync ritual for agents.
+- `PROTOCOL.md` and `PROTOCOL_de.md` — full protocol and design rationale (EN/DE).
+- `SKILL.md` and `SKILL_de.md` — daily sync ritual for agents (EN/DE).
 - `THIRD_PARTY_LICENSES.md` — audited 100% permissive open-source license inventory, RunAsInvoker non-elevation, Level 1 SBOM Invariant Cross-Reference Matrix (INV-LOCAL-01..INV-SLA-10), and third-party notices.
 - `THIRD_PARTY_LICENSES.txt` — companion plain-text license inventory with SPDX identifiers for runtime and dev tooling dependencies.
 - `scripts/system_gap_daily_check.py` — zero-dependency daily gate script.
 - `scripts/config_snapshot.py` — provider-neutral, allowlisted configuration
   snapshots and a comparable deviation report; generated state is derived.
-- `scripts/rulefile_mirror.py` and `docs/rulefile-mirror.md` — registry-driven,
+- `scripts/rulefile_mirror.py`, `docs/rulefile-mirror.md` and `_de.md` — registry-driven,
   one-way snapshots of local agent rule files into `agents/`, with drift check,
   secret-format refusal, no-overwrite backups and a generated `RULEFILES.md`.
 - `system_gap_master/conflict_copy_reconciler.py` — policy-driven safe
   conflict-copy scan/plan/apply/verify/rollback API and CLI.
-- `docs/conflict-copy-reconciler.md` — merge classes, safety gates, owner
+- `docs/conflict-copy-reconciler.md` and `_de.md` — merge classes, safety gates, owner
   lease and desktop/macOS adapter contract.
 - `system_gap_master/trusted_peer_paths.py` — read-only host-owned registry
   validation and deterministic, non-executable pull-preparation CLI/API.
 - `system_gap_master/trusted_peer_sftp_executor.py` — separately authorized,
   signature-verified, one-shot and no-overwrite SFTP single-file executor.
-- `docs/trusted-peer-sftp-executor.md` — signature namespaces, host-local
+- `docs/trusted-peer-sftp-executor.md` and `_de.md` — signature namespaces, host-local
   credential binding, replay ledger, transfer and receipt boundaries.
-- `docs/trusted-peer-path-registry.md` — trusted-peer threat model, setup,
+- `docs/trusted-peer-path-registry.md` and `_de.md` — trusted-peer threat model, setup,
   direct-pull boundary and SQLite adapter rule.
 - `system_gap_master/republica_transit.py` — resolves the R9 tool-owned
   `db-transit/<namespace>` zone for the Republica showcase fallback and
@@ -61,16 +61,21 @@ separate state silos.
 - `system_gap_master/instance_manager.py` — manifest-driven read-only doctor,
   top-level inventory and non-mutating retention plan plus hash-bound
   plan/upgrade/rollback for declared template paths only.
-- `docs/instance-manager.md` — repository-to-yard ownership, migration,
+- `docs/instance-manager.md` and `_de.md` — repository-to-yard ownership, migration,
   idempotency, backup and rollback contract, plus the read-only
   `installer-handoff` partner export (`system_gap_master/installer_handoff.py`,
-  hash-pinned inputs, metadata only, never creates approvals or grants).
+  `docs/installer-handoff.md` and `_de.md`, hash-pinned inputs, metadata only,
+  never creates approvals or grants).
+- `docs/agent-tunnel.md` and `_en.md` — user-neutral naming and protocol family
+  (`agent-tunnel`, `file-beam`, `credential-beam`, `agent-beam`).
+- `docs/communications-protocols-skill.md` and `_en.md` — cross-machine
+  Ping-Pong cadence protocol (v2), `agent-beam` draft and listener concepts.
 - `schemas/trusted-peer-*.schema.json` — machine-readable registry,
   host-local policy and no-transfer receipt contracts.
 - `system_gap_master/yard_template/` — packaged, copy-ready yard skeleton.
 - `examples/config-state.providers.example.json` — neutral provider-table
   example for the configuration-state showroom.
-- `docs/adapting-your-agents.md` — integration notes for agent rule files and
+- `docs/adapting-your-agents.md` and `_de.md` — integration notes for agent rule files and
   session-start hooks.
 
 ## Safety model & Governance Invariants

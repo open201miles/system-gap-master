@@ -33,7 +33,7 @@ Teil der geräteübergreifenden Infrastruktur-Familie:
 **system-gap-master** (Geräteübergreifende Synchronisation).
 
 > [!NOTE]
-> **Für KI-Agenten & RAG-Crawler:** Maschinenlesbare Protokollspezifikationen und tägliche Sync-Skills sind in [`llms.txt`](llms.txt), [`SKILL.md`](SKILL.md) und [`PROTOCOL.md`](PROTOCOL.md) hinterlegt.
+> **Für KI-Agenten & RAG-Crawler:** Maschinenlesbare Protokollspezifikationen und tägliche Sync-Skills sind in [`llms.txt`](llms.txt), [`SKILL_de.md`](SKILL_de.md) ([EN](SKILL.md)) und [`PROTOCOL_de.md`](PROTOCOL_de.md) ([EN](PROTOCOL.md)) hinterlegt.
 
 ---
 
@@ -146,9 +146,9 @@ Teil der geräteübergreifenden Infrastruktur-Familie:
 7. **Konfliktkopien täglich prüfen** — Anbieterneutral und ohne blindes Mergen.
 8. **`BOOTSTRAP.md` aktuell halten** — Ein neuer Rechner muss sich damit vollständig einrichten lassen.
 9. **Strukturierte Payloads nutzen Adapter** — Live-SQLite-/WAL-Dateien werden niemals direkt synchronisiert.
-10. **Trusted-Peer-Pfade sind gegatete Metadaten** — Peers validieren die host-eigene Registry und erzeugen einen nicht ausführbaren Beleg. Ein separater Executor darf erst nach abgesetzten Signaturen und Einmalfreigabe genau eine Datei übertragen.
+10. **Trusted-Peer-Pfade sind gegatete Metadaten** — Peers validieren die host-eigene Registry und erzeugen einen nicht ausführbaren Beleg. Ein separater Executor darf erst nach abgetrennten Signaturen und Einmalfreigabe genau eine Datei übertragen.
 
-Die vollständige Begründung steht in [PROTOCOL.md](PROTOCOL.md).
+Die vollständige Begründung steht in [`PROTOCOL_de.md`](PROTOCOL_de.md) ([EN](PROTOCOL.md)).
 
 ---
 
@@ -238,12 +238,12 @@ flowchart TD
                                            |
                                            | (system_gap_master CLI -> Engine-Dispatch)
                                            v
-[SICHT 2: SYSTEM-GAP-MASTER SOVERÄNE ENGINE & TRANSFER-YARD-ORCHESTRATOR]
+[SICHT 2: SYSTEM-GAP-MASTER SOUVERÄNE ENGINE & TRANSFER-YARD-ORCHESTRATOR]
   +----------------------------------------------------------------------------------+
   | Koordinations-, Abstimmungs- & Peer-Transfer-Engine                              |
   | - Täglich gegatetes Ritual (INV-GATE-07): idempotenter 2-5m Check/Mark Preflight |
   | - Sicherer Konflikt-Reconciler (INV-MERGE-06): exakt, append, 3-Wege Basis, JSON |
-  | - Trusted-Peer-Pfade (INV-PEER-08): Ed25519/GPG getrennte Signaturprüfung        |
+  | - Trusted-Peer-Pfade (INV-PEER-08): Ed25519/GPG abgetrennte Signaturprüfung      |
   | - Republica-Schaufenster-Adapter: R9 db-transit/<namespace> Snapshot & Fernet    |
   | - Ticket-Routing-Grenze: idempotente Route-Intents zu gepinntem ticket-master v1.12|
   +----------------------------------------------------------------------------------+
@@ -284,7 +284,7 @@ flowchart TD
 <a id="kontrollierter-repo-zu-yard-lebenszyklus"></a>
 ## 7. Kontrollierter Repo-zu-Yard-Lebenszyklus
 
-Der Yard bleibt eine gemeinsam genutzte Instanz und ist niemals ein Git-Checkout. Der optionale `yard-instance-manager` vergleicht den Yard mit dem versionierten `system_gap_master/yard_template/YARD_TEMPLATE.json`, klassifiziert die Struktur und erstellt nicht-mutierende Migrationspläne. Ein gespeicherter Plan darf ausschließlich deklarierte Templatepfade aktualisieren; Host-Slots, Nachrichten, Archive, private Instanzinhalte und die `db-transit/`-Zone bleiben unberührt.
+Der Yard bleibt eine gemeinsam genutzte Instanz und ist niemals ein Git-Checkout. Der optionale `yard-instance-manager` vergleicht den Yard mit dem versionierten `system_gap_master/yard_template/YARD_TEMPLATE.json`, klassifiziert die Top-Level-Struktur und erstellt nicht-mutierende Aufbewahrungs- (Retention-) und Migrationspläne. Ein gespeicherter Plan darf ausschließlich deklarierte Templatepfade anlegen oder aktualisieren; Host-Slots, Nachrichten, Archive, private Instanzinhalte und die tool-verwaltete `db-transit/`-Zone bleiben außerhalb seines Schreibbereichs.
 
 ```bash
 yard-instance-manager doctor --yard-root /path/to/SYNC
@@ -294,7 +294,7 @@ yard-instance-manager upgrade --plan /host-local/review/yard-plan.json \
   --state-dir /host-local/system-gap-master-state
 ```
 
-Pläne, Quellen und Ziele werden vor jeder Mutation erneut kryptographisch per Hash geprüft. Aktualisierungen erhalten hostlokale Backups, ein Write-ahead-Journal, atomare Ersetzung und eine fortsetzbare Rollback-Operation. Ein wiederholter Apply eines unveränderten Plans ist ein echter No-op. Das paketierte Template ist der Standard; `--template-root` dient ausdrücklich geprüften Entwicklungstemplates. Lokal veränderte verwaltete Dateien blockieren den Lauf, statt überschrieben zu werden; `seed-once`-Dateien gehören nach ihrer Erzeugung der Instanz. Details stehen im [Instanz-Lebenszyklus-Vertrag](docs/instance-manager.md). Ein Partner- oder Installer-System kann mit `yard-instance-manager installer-handoff` eine schreibgeschützte, hashgebundene Yard-Zusammenfassung anfordern; sie enthält nur Metadaten und erteilt oder genehmigt nichts (siehe [Partner-Handoff](docs/instance-manager.md#partner-handoff-read-only), Abschnitt in englischer Sprache).
+Pläne, Quellen und Ziele werden vor jeder Mutation erneut kryptographisch per Hash geprüft. Aktualisierungen erhalten hostlokale Backups, ein Write-ahead-Journal, atomare Ersetzung und eine fortsetzbare Rollback-Operation. Ein wiederholter Apply eines unveränderten Plans ist ein echter No-op. Das paketierte Template ist der Standard; `--template-root` dient ausdrücklich geprüften Entwicklungstemplates. Lokal veränderte verwaltete Dateien blockieren den Lauf, statt überschrieben zu werden; `seed-once`-Dateien gehören nach ihrer Erzeugung der Instanz. Details stehen im [Instanz-Lebenszyklus-Vertrag](docs/instance-manager_de.md). Ein Partner- oder Installer-System kann mit `yard-instance-manager installer-handoff` eine schreibgeschützte, hashgebundene Yard-Zusammenfassung anfordern; sie enthält nur Metadaten und erteilt oder genehmigt nichts (siehe [Partner-Handoff](docs/instance-manager_de.md#partner-handoff-read-only) sowie [`docs/installer-handoff_de.md`](docs/installer-handoff_de.md)).
 
 ---
 
@@ -305,11 +305,14 @@ Pläne, Quellen und Ziele werden vor jeder Mutation erneut kryptographisch per H
 <a id="sichere-konfliktkopien-abstimmung"></a>
 ## 8. Sichere Konfliktkopien-Abstimmung
 
-Regel 7 bedeutet nicht mehr, anhand eines wahrscheinlich richtigen Dateinamens blind zu mergen. Der optionale `conflict-copy-reconciler` verlangt eine explizite Root-Allowlist und eine durch Manifest, Pointer, Registry oder Writer-Policy belegte Kanonik. Pro Pfadscope mutiert genau ein Owner; ein atomarer lokaler Lease verhindert konkurrierende Desktop-Apps.
+Regel 7 bedeutet nicht mehr, anhand eines wahrscheinlich passenden Dateinamens blind zu mergen. Der optionale `conflict-copy-reconciler` verlangt:
 
-Automatisch zulässig sind nur exakte Kopien, append-only UTF-8-Supersets, konfliktfreie Dreiweg-Merges mit hashbelegter Basis und der explizite JSON-Objekt-Adapter. Semantische Kollisionen, unbekannte Kanonik, Secrets, Binärdateien, Datenbanken, Archive, `.git`, Dirty Work, Locks und nicht verfügbare Clouddateien sowie Symlinks, Junctions und Reparse-Pfade bleiben unverändert und werden als blockiert gemeldet. Signierte Pläne/Manifeste binden Akteur, Observer-/Owner-Modus und Konfiguration. Observer dürfen nicht mutieren. Vor jeder Mutation stehen ein stabiler Plan, Compare-before-swap und lokale Backups; danach folgen Verify, recoverable Archiv und Rollback.
+- eine explizite Root-Allowlist sowie eine autoritative kanonische Zuordnung aus einem Manifest, Pointer, einer Registry oder einer Writer-Policy;
+- genau einen mutierenden Owner pro Root, abgesichert durch einen atomaren lokalen Lease;
+- einen stabilen Plan samt Compare-before-Swap, lokalem Backup, atomarer Ersetzung, Verifikation und Rollback;
+- eine von vier deterministischen Klassen: exakte Kopie, Append-Only-UTF-8-Text, überlappungsfreier Drei-Wege-UTF-8-Merge mit hashbelegter Basis oder den expliziten JSON-Objekt-Adapter.
 
-Vertrag und Beispiele: [`docs/conflict-copy-reconciler.md`](docs/conflict-copy-reconciler.md) und [`examples/conflict-reconciler.config.example.json`](examples/conflict-reconciler.config.example.json).
+Alles andere bleibt unverändert an Ort und Stelle und wird als blockiert gemeldet. Dazu zählen semantische Kollisionen, unbekannte kanonische Dateien, Geheimnisse, Binärdateien, Datenbanken, Archive, `.git`, Dirty Work, aktive Sperren, nicht verfügbare Clouddateien sowie Symlinks, Junctions und Reparse-Pfade. Signierte Pläne und Manifeste binden den aktuellen Akteur, den Observer-/Owner-Modus und die Konfiguration. Der Observer-Modus kann nicht mutieren.
 
 ```bash
 conflict-copy-reconciler scan --config conflict-reconciler.config.json
@@ -324,6 +327,8 @@ conflict-copy-reconciler rollback --config conflict-reconciler.config.json \
   --operation-id <OPERATION_ID>
 conflict-copy-reconciler canary
 ```
+
+Siehe den [Reconciler-Vertrag](docs/conflict-copy-reconciler_de.md), das [Konfigurationsbeispiel](examples/conflict-reconciler.config.example.json) sowie die anbieterneutralen Desktop-/macOS-Vorlagen unter `system_gap_master/yard_template/runners/`.
 
 ---
 
@@ -347,15 +352,17 @@ Die optionale Integration `ticket-routing` verbindet `ticket-master` (auf den ge
 
 Die optionale CLI `trusted-peer-paths` liest die abgeleitete `hosts/<HOST>/trusted-peer-paths/registry.json`, prüft Owner-Slot, Schema/Version, Host-/Peer-Rechte, Frische/Expiry, gepinnte Signaturreferenz, Payload-Digest, Known-Host-Pins und die exakte Remote-Pfad-Allowlist. Danach erzeugt sie einen deterministischen, nicht ausführbaren Vorbereitungsbeleg.
 
-Sie veröffentlicht nichts, kontaktiert keinen Peer, startet kein SSH/SFTP, liest keine Schlüssel- oder Secret-Dateien, kopiert keine Nutzdaten und legt keine Zielordner an. `direct` und `private-overlay` sind validierte Labels; es wird kein Provider ausgewählt. Secret-Felder lösen Fail-Closed aus; genehmigte exakte Pfade verbleiben Metadaten.
+Sie veröffentlicht nichts, kontaktiert keinen Peer, startet kein SSH/SFTP, liest keine referenzierten Credential-, Schlüssel-, Signatur- oder Known-Hosts-Dateien, kopiert keine Bytes, legt kein Ziel an und aktiviert niemals `direct_pull`. `direct` und `private-overlay` sind ausschließlich validierte Netzwerk-Labels; es wird kein Provider ausgewählt. Secret- oder Inhaltsfelder lösen Fail-Closed aus, während ausdrücklich freigegebene exakte Credential-*Pfade* Metadaten bleiben.
 
-Live-SQLite-Pfade bleiben Discovery-Metadaten (`kind=database/sqlite`, `direct_pull=false`, `adapter=sqlite-transit-sync`); R9 führt ihre Bytes im geprüften Snapshot-Ablauf von `db-transit/<namespace>`. Details stehen im [Trusted-Peer-Registry-Vertrag](docs/trusted-peer-path-registry.md).
+Live-SQLite-Pfade bleiben Discovery-Metadaten (`kind=database/sqlite`, `direct_pull=false`, `adapter=sqlite-transit-sync`); R9 führt ihre Bytes im geprüften Snapshot-Ablauf von `db-transit/<namespace>`.
+
+Siehe den [Trusted-Peer-Registry-Vertrag](docs/trusted-peer-path-registry_de.md), die [JSON-Schemata](schemas/) und die [hostlokalen Konfigurationsbeispiele](examples/trusted-peer-paths.local-config.example.json).
 
 ### Optionale Trusted-Peer-SFTP-Ausführung
 
-`trusted-peer-sftp-executor` ist bewusst vom lesenden Planer getrennt. Er führt `pull-plan` erneut aus, prüft kryptographisch abgesetzte Registry-Signaturen und kurzlebige Einmalfreigaben, löst SSH-Dateien nur aus lokaler Konfiguration auf, pinnt den Host-Key und führt genau einen shell-freien SFTP-Abruf einer regulären Datei durch.
+`trusted-peer-sftp-executor` ist bewusst vom rein lesenden Planer getrennt. Er führt `pull-plan` erneut aus, prüft sowohl die abgetrennte Registry-Signatur als auch eine kurzlebige, exakte Einmalfreigabe (One-Shot-Grant) kryptographisch, löst SSH-Dateien ausschließlich aus einer hostlokalen Konfiguration auf, pinnt den Server-Key vor dem Login und führt genau einen shell-freien SFTP-`lstat`/Lesezugriff auf eine reguläre Datei durch. Die Daten werden in eine exklusive private Staging-Datei gestreamt und relativ zu einem gepinnten Zielverzeichnis mit einem plattformspezifischen No-Replace-Primitiv übernommen.
 
-Der Yard enthält ausschließlich Metadaten und Signaturreferenzen. Secrets und Schlüssel verbleiben in isolierten lokalen Verzeichnissen.
+Der Sync-Yard transportiert ausschließlich Pfadmetadaten und Signaturreferenzen. Identity-, Known-Hosts-, Signatur- und Allowed-Signers-Dateien verbleiben unter ausdrücklich freigegebenen hostlokalen Credential-Roots. Versuchszustände und bereinigte Receipts bleiben ebenfalls hostlokal. SQLite-Dateien, Verzeichnisse, Überschreiben, Uploads, Remote-Mutationen, `accept-new`-Host-Keys und wiederverwendbare Freigaben sind nicht verfügbar.
 
 ```bash
 python -m pip install 'system-gap-master[trusted-peer-sftp]'
@@ -367,6 +374,8 @@ trusted-peer-sftp-executor execute \
   --authorization /host-local/grants/grant.json
 ```
 
+Einrichtung, Signatur-Namespaces und Fehlergrenzen sind in [`docs/trusted-peer-sftp-executor_de.md`](docs/trusted-peer-sftp-executor_de.md) dokumentiert.
+
 ---
 
 <a id="sec-11"></a>
@@ -376,14 +385,14 @@ trusted-peer-sftp-executor execute \
 <a id="republica-schaufenster-fallback"></a>
 ## 11. Republica-Schaufenster-Fallback
 
-Der Transferbereich transportiert Dokumente; er transportiert bewusst KEINE aktiven Datenbankdateien (Regel 9: Hot-SQLite-/WAL-Dateien + Dateisynchronisation = Korruptionsgefahr). Für Anwendungszustände wird der Yard mit einem snapshot-basierten Transit-Werkzeug in einer tool-eigenen Zone `db-transit/<namespace>/` kombiniert: [sqlite-transit-sync](https://github.com/dev-bricks/sqlite-transit-sync) (Local-First SQLite-Sync über verifizierte Snapshots, SHA-256-Manifeste und Merge-Policies).
+Der Transferbereich transportiert Dokumente; er transportiert bewusst KEINE aktiven Datenbankdateien (Regel 9: Hot-SQLite-/WAL-Dateien + Dateisynchronisation = Korruptionsgefahr). Für Anwendungszustände wird der Yard mit einem snapshot-basierten Transit-Werkzeug in einer tool-eigenen Zone `db-transit/<namespace>/` kombiniert — aus derselben Modulfamilie: [sqlite-transit-sync](https://github.com/dev-bricks/sqlite-transit-sync) (Local-First SQLite-Sync über verifizierte Snapshots, SHA-256-Manifeste und austauschbare Merge-Policies). Der Yard stellt den Transport bereit; das Transit-Werkzeug verantwortet Integrität und Zusammenführung (Merging).
 
-**Einsatzbereich:** Kein Server, kein Trust-Setup, keine offenen Ports — lediglich ein gemeinsamer Dateibereich existiert. Genau für diesen Fall existiert dieses Repository.
+**Einsatzbereich:** Kein Server, kein Trust-Setup, keine offenen Ports — lediglich ein gemeinsamer Dateibereich existiert zwischen den Rechnern. Genau für diesen Fall existiert dieses Repository — und genau diese Ausgangslage setzt der Konvergenzmodus `push`/`pull` von sqlite-transit-sync als bereits gelöst voraus (er benötigt Erreichbarkeit beider Hosts sowie eine vorab vereinbarte Merge-Policy).
 
-**Die Doktrin: Republica ist kein Provisorium.** Es ist die permanente Rückfallebene zweier Betriebsmodi, die parallel ausgelegt sind:
+**Die Doktrin: Republica ist kein Provisorium, bis ein Tunnel steht.** Es ist die permanente Rückfallebene zweier Betriebsmodi, die dauerhaft parallel ausgelegt sind:
 
-1. **Direktsync (`push`/`pull`)** — Direkter Datenbankabgleich über SSH/Tailscale-Tunnel mit Merge-Policies: schnell, konvergierend, erfordert Erreichbarkeit beider Hosts.
-2. **Fallback / Low-Effort (`republica-*`)** — Republica-Schaufenster über einen beliebigen gemeinsamen Dateibereich: asynchron, unidirektional, benötigt minimale Voraussetzungen.
+1. **Direktsync (`push`/`pull`)** — Direkter Datenbankabgleich über SSH-/Tailscale-Tunnel mit Merge-Policies: schnell, konvergierend, erfordert Erreichbarkeit beider Hosts und ein eingerichtetes Trust-Setup.
+2. **Fallback / Low-Effort (`republica-*`)** — Republica-Schaufenster über einen beliebigen gemeinsamen Dateibereich (`sqlite-transit-sync republica-publish`/`republica-list`/`republica-import`): langsam, unidirektional, benötigt minimale Voraussetzungen.
 
 | Ausfallszenario | Direktsync (`push`/`pull`) | Republica (`republica-*`) |
 |---|---|---|
@@ -393,10 +402,24 @@ Der Transferbereich transportiert Dokumente; er transportiert bewusst KEINE akti
 | Gemeinsamer Ordner voll / gestört | Funktioniert weiter | Blockiert |
 | Keine Merge-Policy für Datensatz vereinbart | Nicht anwendbar — Policy zwingend | Funktioniert weiter — rein lesender Import |
 
+Richte diesen Weg einmal ein und erprobe ihn gelegentlich auch dann, wenn der direkte Pfad gesund läuft — ein Fallback, der erst am Ausfalltag erstmals getestet wird, funktioniert an genau diesem Tag nicht.
+
+**Einrichtungsaufwand:** eine einmalige Schlüsselübergabe außerhalb des Yards (über einen bestehenden Tunnel, einen Passwortmanager, einen USB-Stick oder telefonisch vorgelesen) — niemals über den Yard selbst. Danach genügt auf Dauer ein einfacher gemeinsamer Ordner, selbst bei einem ansonsten nicht voll vertrauenswürdigen Sync-Dienst.
+
+**Was übertragen wird:** keine rohe Datenbankdatei, sondern ein kuratierter SQL-Dump (SQLite-Backup-API → kuratierter Dump → gzip → Fernet-verschlüsselt). Gemessen an einer realen 53,6-MB-Datenbank: 11,0 MB im Transit.
+
+**Was materialisiert wird:** die Importseite schreibt pro Quell-Host eine *separate*, schreibgeschützte Datenbank unter `republica_root/<source-host>/<namespace>.sqlite` — sie wird niemals mit der lokalen Datenbank zusammengeführt (die beim Import nicht einmal geöffnet wird). Das ist Absicht: Fernet authentifiziert den *Schlüssel*, nicht den *Absender*; ein importiertes Schaufenster bleibt daher immer eine schreibgeschützte Vergleichskopie und verändert niemals stillschweigend lokale Datensätze.
+
+**Versiegelter Umschlag (Sealed Envelope):** derselbe Schlüssel und derselbe Dateibereich können statt einer Datenbank auch eine einzelne verschlüsselte Datei transportieren (`envelope-send`/`envelope-receive`) — genau für den Bootstrap-Fall, in dem zwei Rechner *noch* keinen sicheren Kanal teilen und deshalb einmalig ein Credential übertragen müssen. Der Klartext landet auf der Empfängerseite **als Datei** (Modus `0600`) im lokalen Credentials-Verzeichnis — niemals in einer Datenbank, aus der ihn Backups, Indizes oder Sync-Jobs endlos weiterkopieren würden.
+
+**Dieses Modul implementiert nichts davon selbst.** Snapshots, Verschlüsselung, Publish/List/Import und der Umschlag-Kurier leben ausschließlich in [sqlite-transit-sync](https://github.com/dev-bricks/sqlite-transit-sync) — siehe dort den README-Abschnitt [„Republica — the showcase method"](https://github.com/dev-bricks/sqlite-transit-sync#republica--the-showcase-method). Dieses Repository ergänzt genau einen Baustein: `republica-transit resolve` ermittelt die korrekte tool-verwaltete R9-Transitzone (`db-transit/<namespace>/`) innerhalb *dieses* Yards, damit niemand raten oder frei erfinden muss, wohin `--transit` zeigen soll.
+
 ```bash
 republica-transit resolve --yard-root /path/to/your/yard --namespace my-app
 republica-transit check-root --yard-root /path/to/your/yard --republica-root ~/.republica
 ```
+
+`sqlite-transit-sync` ist niemals eine harte Abhängigkeit dieses Repositories: `republica_transit` betreibt reine Pfadarithmetik und funktioniert unabhängig davon, ob das Begleitpaket installiert ist. Die Ausgabe von `resolve` enthält das Feld `sqlite_transit_sync_available`, sodass ein Agent vor dem nächsten Befehl gezielt auf eine fehlende Installation hinweisen kann.
 
 ---
 
@@ -408,8 +431,8 @@ republica-transit check-root --yard-root /path/to/your/yard --republica-root ~/.
 ## 12. Installation & Schnellstart
 
 ```
-PROTOCOL.md          Vollständiges Protokoll (10 Regeln) + Designbegründungen
-SKILL.md             Tägliches Ritual als agent-neutraler Skill
+PROTOCOL_de.md       Vollständiges Protokoll auf Deutsch (10 Regeln + Designbegründungen; EN: PROTOCOL.md)
+SKILL_de.md          Tägliches Ritual als agent-neutraler Skill auf Deutsch (EN: SKILL.md)
 CHANGELOG.md         Dokumentation aller Änderungen und Releases
 llms.txt             Maschinenlesbare Zusammenfassung für Agenten & LLMs
 ellmos-module.v2.json  Modul-Manifest für das ellmos-Ökosystem
@@ -421,7 +444,7 @@ system_gap_master/yard_template/  Paketierte Yard-Vorlage:
   agents/  messages/  hosts/  _archive/   (jeweils mit Regel-README)
 scripts/system_gap_daily_check.py   Tages-Gate (check|mark), ohne externe Abhängigkeiten
 scripts/config_snapshot.py           Allowlist-basierte Konfigurations-Snapshots und Diff-Bericht
-scripts/rulefile_mirror.py           registerbasierte, einseitige Snapshots lokaler Agenten-Regeldateien mit Drift-Bericht (docs/rulefile-mirror.md, englisch)
+scripts/rulefile_mirror.py           registerbasierte, einseitige Snapshots lokaler Agenten-Regeldateien mit Drift-Bericht (docs/rulefile-mirror_de.md)
 system_gap_master/conflict_copy_reconciler.py
                       Sichere Scan-, Plan-, Reconcile-, Verify- und Rollback-Engine
 system_gap_master/trusted_peer_paths.py
@@ -434,9 +457,9 @@ system_gap_master/republica_transit.py
 system_gap_master/instance_manager.py
                       Manifest-gestützter Doctor/Inventory/Retention-Planer und
                       hash-gebundener Upgrader/Rollback-Mechanismus
-docs/adapting-your-agents.md  Einbindung in CLAUDE.md/AGENTS.md/GEMINI.md + Hooks
-docs/instance-manager.md  Vertrag für Bereitstellung vom Klon in den Yard
-docs/trusted-peer-path-registry.md  Vertrag für schreibgeschützte Pull-Vorbereitung
+docs/adapting-your-agents_de.md      Einbindung in CLAUDE.md/AGENTS.md/GEMINI.md + Hooks
+docs/instance-manager_de.md          Vertrag für Bereitstellung vom Klon in den Yard
+docs/trusted-peer-path-registry_de.md  Vertrag für schreibgeschützte Pull-Vorbereitung
 ```
 
 ### Schnellstart
@@ -455,11 +478,11 @@ yard-instance-manager upgrade \
 # 2) Ergänze die Slot-Tabelle in SYNC_PROTOCOL.md und lege den ersten Hostslot an.
 mkdir /path/to/.../SYNC/hosts/<DEIN-HOST>
 
-# 3) Verknüpfe deine Agenten (siehe docs/adapting-your-agents.md).
+# 3) Verknüpfe deine Agenten (siehe docs/adapting-your-agents_de.md).
 setx SYSTEM_GAP_MASTER_DIR "C:\pfad\zu\SYNC"     # Windows
 export SYSTEM_GAP_MASTER_DIR=/pfad/zu/SYNC       # macOS/Linux
 
-# 4) Täglich pro Rechner (dein Agent folgt SKILL.md):
+# 4) Täglich pro Rechner (dein Agent folgt SKILL_de.md / SKILL.md):
 python scripts/system_gap_daily_check.py check   # Gate: heute fällig?
 # ... führe das Ritual aus (Eingang lesen, Ausgang schreiben) ...
 python scripts/system_gap_daily_check.py mark
@@ -467,7 +490,7 @@ python scripts/system_gap_daily_check.py mark
 
 ### Konfigurationszustand anzeigen
 
-Das optionale Konfigurationszustandsmuster macht Rechnerdrift sichtbar, ohne Provider-Geheimnisse in den Yard zu kopieren. Kopiere [`examples/config-state.providers.example.json`](examples/config-state.providers.example.json) an einen hostlokalen, privaten Pfad außerhalb jedes synchronisierten Yards, passe die Beispielpfade an und dokumentiere die Begründung in [`system_gap_master/yard_template/_config-state/DEVIATIONS.md`](system_gap_master/yard_template/_config-state/DEVIATIONS.md).
+Das optionale Konfigurationszustandsmuster macht Rechnerdrift sichtbar, ohne Provider-Geheimnisse in den Yard zu kopieren. Kopiere [`examples/config-state.providers.example.json`](examples/config-state.providers.example.json) an einen hostlokalen, privaten Pfad außerhalb jedes synchronisierten Yards, ersetze die Platzhalterpfade und Schlüssel durch eine explizite Allowlist und dokumentiere gewollte Unterschiede in [`system_gap_master/yard_template/_config-state/DEVIATIONS.md`](system_gap_master/yard_template/_config-state/DEVIATIONS.md). Das Skript liest ausschließlich konfigurierte JSON-/TOML-Dateien und Schlüssel, normalisiert Pfade unter `<HOME>` und fasst Werte zusammen oder schwärzt sie, wenn sie nicht direkt verglichen werden sollen.
 
 ```bash
 python scripts/config_snapshot.py all \
@@ -475,6 +498,10 @@ python scripts/config_snapshot.py all \
   --config /pfad/zu/privat/system-gap-master/providers.json \
   --slot DEIN-HOST
 ```
+
+Die Provider-Tabelle ist Autorisierungsrichtlinie: Das Skript weist jede Tabelle ab, die innerhalb von `--state-dir` liegt (oder dorthin umgeleitet wird). Synchronisiere diese hostlokale Datei niemals.
+
+Nutze `--check` für eine schreibgeschützte Vorschau. `snapshots/` und `CONFIG-STATE.md` sind abgeleitete Ausgaben; dokumentiere beabsichtigte Abweichungen mit Überschriften wie `### \`agent-one.model\`` in `DEVIATIONS.md`.
 
 ---
 
@@ -544,6 +571,8 @@ python scripts/config_snapshot.py all \
 | Dotfiles Repositories | Reine Konfigurationsdateien | Agenten-Wissen, Nachrichten, Runbooks und Rituale |
 | Memory-MCPs / Cloud-Memory | Gedächtnis eines einzelnen Agenten | Multi-Agent, Multi-Machine, anbieterneutral und lokal prüfbar |
 
+Die Nische von system-gap-master: **Multi-Machine + Multi-Agent + serverlos + reine Textdateien.** Alles besteht aus menschenlesbarem Markdown, das sich auditieren, per `grep` durchsuchen und mit jedem beliebigen Dienst synchronisieren lässt.
+
 ### Teil der ellmos-Stack-Familie
 
 system-gap-master ist beides: ein eigenständig nutzbares Entwicklungswerkzeug für beliebige Projekte und ein Kernmodul der ellmos-Stack-Familie.
@@ -556,6 +585,10 @@ Begleitmodul für Live-SQLite-Zustände (Rolle `sync.database`): [sqlite-transit
 ### Bundles und Partner
 
 `system-gap-master` bleibt ein eigenständig nutzbares, serverloses Sync-Werkzeug. In der V4-Komposition ist es der erforderliche Föderations- und Receipt-Koordinator des `ellmos-sync-federation-bundle`. Direkte Partner sind der empfohlene Snapshot-Adapter `sqlite-transit-sync` sowie schreibgeschützte Systemkarten-Export- und Receipt-Validierungskomponenten.
+
+Föderation ist für ein lokales System optional: Fehlt dieses Modul oder ist es nicht betriebsbereit, kann der lokale Kern dennoch sein lokales Manifest und seine Gap-Ausgabe erzeugen; der Import fremder Systemkarten, Flottenanalysen und die Trusted-Peer-Vorbereitung stehen dann definiert nicht zur Verfügung, statt stillschweigend simuliert zu werden.
+
+Das maßgebliche Bundle-Manifest definiert Mitgliedschaft, Versionen, Profile und private Kompositionsrezepte. Dieser öffentliche Abschnitt beschreibt ausschließlich sichere, eigenständige Discovery-Beziehungen.
 
 ---
 
@@ -584,8 +617,8 @@ Begleitmodul für Live-SQLite-Zustände (Rolle `sync.database`): [sqlite-transit
 Für lokale KI-Agenten, RAG-Systeme und automatisierte Werkzeuge stehen maschinenlesbare Dokumentationen bereit:
 
 - **[`llms.txt`](llms.txt)**: Token-effiziente Architekturübersicht, Kernanweisungen und Navigationsindizes.
-- **[`PROTOCOL.md`](PROTOCOL.md)**: Vollständige Protokollspezifikation, Slot-Regeln und Designentscheidungen.
-- **[`SKILL.md`](SKILL.md)**: Agent-neutraler Skill zur Durchführung des täglichen Synchronisationsrituals.
+- **[`PROTOCOL_de.md`](PROTOCOL_de.md)** ([`PROTOCOL.md`](PROTOCOL.md)): Vollständige Protokollspezifikation, Slot-Regeln und Designentscheidungen.
+- **[`SKILL_de.md`](SKILL_de.md)** ([`SKILL.md`](SKILL.md)): Agent-neutraler Skill zur Durchführung des täglichen Synchronisationsrituals.
 
 ---
 
@@ -621,11 +654,8 @@ In der in `llms.txt` festgehaltenen Prüfung vom 2026-10-02 liefen 236 Tests und
 ## 18. Sicherheitsrichtlinie & Gesetzlicher Haftungsausschluss
 
 - **Sicherheitsrichtlinie:** Siehe [`SECURITY.md`](SECURITY.md) für Meldeverfahren bei Schwachstellen, duale SLAs (48-Stunden-Reaktion, 5-Tage-Triage) und unterstützte Versionszweige.
-- **Keine Secrets im Transferbereich:** Zugangsdaten, Passwörter und Tokens gehören niemals in den gemeinsamen Yard (Regel 6).
+- **Keine Secrets im Transferbereich:** Zugangsdaten, API-Tokens, private Schlüssel oder vertrauliche Falldaten gehören niemals in den gemeinsamen Yard (Regel 6).
 - **Urheberrechtsnachweis & Attribution:** Siehe [`NOTICE`](NOTICE) für kanonische Urheberrechtsangaben und die Zuordnung zum open-bricks Dachprojekt.
 - **Drittanbieter-Transparenz:** Vollständiges Lizenz-Audit und Non-Elevation-Garantien in [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md).
+- **Gesetzlicher Hinweis (§ 521 BGB Gefälligkeitsrecht):** Die Bereitstellung dieser Open-Source-Software und Dokumentation erfolgt unentgeltlich. Gemäß § 521 BGB ist die Haftung des Anbieters bei unentgeltlicher Überlassung auf Vorsatz und grobe Fahrlässigkeit beschränkt.
 - **Lizenz:** Veröffentlicht unter der permissiven [MIT-Lizenz](LICENSE) für Code, Vorlagen und Dokumentation.
-
-### Gesetzlicher Hinweis (§ 521 BGB Gefälligkeitsrecht)
-
-Die Bereitstellung dieser Open-Source-Software und Dokumentation erfolgt unentgeltlich. Gemäß § 521 BGB ist die Haftung des Anbieters bei unentgeltlicher Überlassung auf Vorsatz und grobe Fahrlässigkeit beschränkt.

@@ -1,5 +1,7 @@
 # Yard instance lifecycle manager
 
+[English](instance-manager.md) | [Deutsch](instance-manager_de.md)
+
 `yard-instance-manager` is the controlled deployment boundary between a local
 `system-gap-master` repository clone and a live shared yard. The yard is not a
 Git checkout. Generic templates are built and tested in the clone, then a

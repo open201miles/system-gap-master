@@ -1,5 +1,7 @@
 # Trusted-Peer-Pfadregistry: reine Vorbereitung
 
+[English](trusted-peer-path-registry.md) | [Deutsch](trusted-peer-path-registry_de.md)
+
 `trusted-peer-paths` validiert cloud-sichere Pfadmetadaten und erzeugt einen
 deterministischen Pull-Vorbereitungsbeleg. Das Modul ist ausdrücklich **kein
 Transfer-Client**. Es veröffentlicht keine Registry, öffnet keine
@@ -44,38 +46,52 @@ Trust-Metadaten:
 - Zuordnung Endpoint zu Known-Host-SHA-256-Pin;
 - host-lokale Zielroots und Grenzen für Alter/TTL der Registry.
 
-Authentisierungsidentität, Key-Pfad, SSH-Executable und Transferbefehl gehören
-nicht hinein.
+Authentisierungsidentität, Key-Pfad, Credential-Pfad für einen Client,
+SSH-Executable und Transferbefehl gehören nicht hinein.
 
-## Fail-closed-Gates
+## Registry-Gates
 
-Die Validierung verlangt striktes UTF-8-JSON ohne doppelte Keys, exakte
-v2-Felder, kanonische IDs, den abgeleiteten Owner-Slot, gültige
-Revision/Zeit/Expiry, identische lokale Pins für Signaturreferenz und
-Known-Host-Key, einen passenden kanonischen Payload-Digest, read-only SFTP,
-ein erlaubtes Netzlabel, eine beim Öffnen unveränderte Dateiidentität und eine
-exakte lokale Remote-Pfad-Freigabe.
-Secret-/Content-Felder und erkennbare Secret-Muster blockieren.
+Die Validierung bricht fail-closed ab, sofern nicht alle zehn Bedingungen gelten:
 
-Der Digest schützt gegen unbeabsichtigte Dokumentänderungen, authentisiert
-aber keinen Publisher. Deshalb meldet der Beleg ausdrücklich
-`cryptographic_signature_verified=false`. Für die Aktivierung ist ein
-separat geprüfter Detached-Signature-Verifier Pflicht.
+1. striktes UTF-8-JSON ohne doppelte Schlüssel oder nicht-endliche Zahlenwerte;
+2. exakte v2-Schemafelder und kanonische IDs;
+3. der Pfad entspricht dem abgeleiteten host-eigenen Slot ohne Symlink-,
+   Junction- oder Reparse-Durchquerung, und das geöffnete Handle bewahrt die
+   geprüfte Dateiidentität;
+4. `host_id`, Mindest-Revision, Veröffentlichungsalter und Ablauf/TTL sind gültig;
+5. Signaturalgorithmus, Key-ID und Signaturreferenz-URN stimmen exakt mit den
+   außerhalb des Yards gesetzten lokalen Pins überein;
+6. `payload_sha256` entspricht dem kanonischen JSON ohne `signature_reference`;
+7. jeder Endpunkt ist schreibgeschütztes SFTP mit dem Label `direct` oder
+   `private-overlay`;
+8. jeder Endpunkt-Pin stimmt exakt mit dem lokalen Known-Host-Pin überein;
+9. jeder veröffentlichte Remote-Pfad steht exakt auf der lokalen Allowlist;
+10. die Metadaten enthalten weder Secret-/Content-Felder noch erkennbare
+    Geheimnismuster.
+
+Der Payload-Digest erkennt versehentliche oder ungeprüfte Dokumentänderungen,
+authentisiert jedoch **keinen** Publisher. Deshalb meldet der Beleg ausdrücklich
+`cryptographic_signature_verified=false`; für die Aktivierung ist ein separat
+geprüfter Verifier für abgetrennte Signaturen Pflicht.
+
+## Pull-Plan-Gates
 
 `pull-plan` verlangt zusätzlich:
 
-- Der lokale Peer steht in `allowed_peer_ids`.
-- `direct_pull` ist bereits `true`; das Modul setzt es nie.
-- Nur `kind=file` ist zulässig.
-- Das Ziel existiert noch nicht, sein Parent existiert, es liegt in einem
-  host-lokalen Allowlist-Root außerhalb des Yards und quert keinen
-  Symlink/Junction/Reparse-Punkt.
-- SQLite-Pfade bleiben `database/sqlite`, `direct_pull=false` und verwenden
-  `sqlite-transit-sync`.
-- Verzeichnisse bleiben non-direct und brauchen einen separaten Adapter.
+- der konfigurierte lokale Peer steht in `allowed_peer_ids`;
+- `direct_pull` steht in der validierten Registry bereits auf `true` (das Modul
+  setzt es nie);
+- ausschließlich `kind=file` ist zulässig;
+- das exakte Ziel existiert noch nicht, sein Elternordner existiert, es liegt in
+  einem konfigurierten host-lokalen Ziel-Root außerhalb des Yards und quert
+  keinen Symlink-, Junction- oder Reparse-Punkt;
+- SQLite-artige Pfade bleiben ausnahmslos `kind=database/sqlite`,
+  `direct_pull=false`, `adapter=sqlite-transit-sync`;
+- Verzeichnisse bleiben nicht-direkt und benötigen einen separat geprüften Adapter.
 
-Der Beleg ist für dieselbe Registry, Policy und dasselbe Ziel deterministisch
-und immer nicht ausführbar:
+Der entstehende Beleg ist für dieselbe Registry, Policy und dasselbe Ziel
+deterministisch. Seine `plan_id` ist der SHA-256-Hash des kanonischen
+Belegrumpfs. Er meldet stets:
 
 ```json
 {
@@ -86,6 +102,8 @@ und immer nicht ausführbar:
   "referenced_files_read": false
 }
 ```
+
+Er gibt weder einen Shell-Befehl noch eine Anbieterauswahl aus.
 
 ## CLI
 
@@ -111,12 +129,16 @@ verifizierte Werte eingesetzt wurden.
 
 Der optionale `trusted-peer-sftp-executor` implementiert jetzt die getrennt
 prüfbare clientseitige Ausführungsgrenze, ohne diesen Planer zu verändern.
-Siehe [`trusted-peer-sftp-executor.md`](trusted-peer-sftp-executor.md). Seine
-bloße Installation provisioniert, plant oder autorisiert keinen Host.
+Siehe [`trusted-peer-sftp-executor_de.md`](trusted-peer-sftp-executor_de.md)
+([EN](trusted-peer-sftp-executor.md)). Seine bloße Installation provisioniert,
+plant oder autorisiert keinen Host.
 
 ## Verbleibende Host-Gates für die echte Zwei-Host-Aktivierung
 
-1. Publisher-Key provisionieren und Detached-Signatur mit einem separat
+Vorbereitung ist keine Transferautorisierung. Eine echte Aktivierung erfordert
+sämtliche folgenden Schritte mit Nachweisen von beiden Hosts:
+
+1. Publisher-Key provisionieren und abgetrennte Signatur mit einem separat
    geprüften Verifier prüfen.
 2. Echten SSH-Host-Key-Fingerprint out of band beziehen, lokal pinnen und im
    gewählten SSH-Client verifizieren.
