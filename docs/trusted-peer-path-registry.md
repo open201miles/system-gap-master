@@ -1,5 +1,7 @@
 # Trusted-peer path registry: read-only preparation
 
+[English](trusted-peer-path-registry.md) | [Deutsch](trusted-peer-path-registry_de.md)
+
 `trusted-peer-paths` validates cloud-safe path metadata and produces a
 deterministic pull-preparation receipt. It is intentionally **not a transfer
 client**. The module does not publish a registry, open a socket, invoke

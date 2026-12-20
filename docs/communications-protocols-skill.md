@@ -3,6 +3,8 @@ name: communications-protocols
 description: Kommunikations-Protokolle für die Zusammenarbeit mehrerer Agenten über verschiedene Maschinen hinweg (Ping-Pong, agent-beam, listeners). Anwenden, wenn Aufträge, Antworten oder Agentenläufe über die Cloud-Synchronisierung der Sync-Yard überbrückt werden müssen.
 ---
 
+[English](communications-protocols-skill_en.md) | [Deutsch](communications-protocols-skill.md)
+
 # communications-protocols-skill
 
 Protokolle für die Koordination mehrerer Agenten auf verschiedenen Hosts über
@@ -25,16 +27,16 @@ Kommunikationsverbindung zwischen den Agenten existiert.
 
 ### Referenzbeleg (erste produktive Anwendung)
 
-Trusted-Peer-Aufbau WORKSTATION-LG ↔ ASUS-GEI, 2026-07-31
-(kimi-code@WORKSTATION-LG, kimi-code@ASUS-GEI):
+Trusted-Peer-Aufbau `HOST-A` ↔ `HOST-B`, 2026-07-31
+(`agent@HOST-A`, `agent@HOST-B`):
 
-- Auftrag im fremden Slot: `.SYNC/laptop/AUFTRAG_TRUSTED_PEER_ASUS-GEI_2026-07-31.md`
+- Auftrag im fremden Slot: `.SYNC/laptop/AUFTRAG_TRUSTED_PEER_HOST-B_2026-07-31.md`
 - Versetzte Scans: beide Seiten mit 15-Minuten-Cron (bei einer Seite Minuten
   7/22/37/52 — versetzt gegen Volllast-Marken).
-- Ping-Pong-Sequenz: Auftrag → Registry-Antwort (`.SYNC/hosts/ASUS-GEI/…`) →
+- Ping-Pong-Sequenz: Auftrag → Registry-Antwort (`.SYNC/hosts/HOST-B/…`) →
   beidseitige Schlüssel-Autorisierung → Gegenproben → Fehler-Deltas
   (`DELTA*`/`DELTA-ANTWORT*` in `.SYNC/laptop/`) → kooperative Fehleranalyse.
-- Belege: `.SYNC/workstation/KIMI_TRUSTED_PEER_*_2026-07-31.md`.
+- Belege: `.SYNC/workstation/AGENT_TRUSTED_PEER_*_2026-07-31.md`.
 
 ### Regeln
 
@@ -63,7 +65,7 @@ Trusted-Peer-Aufbau WORKSTATION-LG ↔ ASUS-GEI, 2026-07-31
 8. **Fehler-Kooperation:** Fehlschläge werden als Delta mit Verdacht +
    Gegenprobe adressiert (Beleg: `DELTA-ANTWORT…` 2026-07-31 — die
    Fehleranalyse des Partners war präziser als die eigene). Zweitmeinung
-   (z. B. agy-Forensik) ist ein legitimier Ping-Pong-Schritt.
+   (z. B. agy-Forensik) ist ein legitimer Ping-Pong-Schritt.
 
 ### Anti-Patterns
 

@@ -1,5 +1,7 @@
 # Trusted-Peer-SFTP-Executor
 
+[English](trusted-peer-sftp-executor.md) | [Deutsch](trusted-peer-sftp-executor_de.md)
+
 Die CLI `trusted-peer-paths` bleibt ein netzwerkfreier Metadatenplaner. Der
 optionale `trusted-peer-sftp-executor` ist die getrennt geprüfte
 Ausführungsgrenze für genau eine gewöhnliche Datei. Installation und
@@ -16,7 +18,7 @@ bleiben hostlokal:
   `system-gap.trusted-peer-sftp-executor.config.v1`;
 - eine SSH-Identity, deren Remotekonto nur lesen darf;
 - eine Known-Hosts-Datei mit dem exakt gepinnten Serverschlüssel;
-- eine Allowed-Signers-Datei und abgesetzte OpenSSH-Signaturen;
+- eine Allowed-Signers-Datei und abgetrennte OpenSSH-Signaturen;
 - eine signierte, kurzlebige Freigabe nach
   `system-gap.trusted-peer-transfer-grant.v1`;
 - bereits vorhandene lokale State-, Receipt-, Credential- und Zielordner.
@@ -44,9 +46,16 @@ OpenSSH-Signaturen nutzen zweckgebundene Namespaces:
 - Registry: `system-gap-registry`
 - Freigabe: `system-gap-transfer-grant`
 
-Die kanonischen Bytes werden dem gepinnten `ssh-keygen -Y verify` über stdin
-übergeben. Signatur- und Allowed-Signers-Pfade stammen ausschließlich aus der
-hostlokalen Executor-Konfiguration.
+Der Executor führt das gepinnte Äquivalent dieses Befehls aus:
+
+```bash
+ssh-keygen -Y verify -f ALLOWED_SIGNERS -I SIGNER \
+  -n NAMESPACE -s DETACHED_SIGNATURE
+```
+
+Die kanonischen Payload-Bytes werden auf `stdin` übergeben. Signatur- und
+Allowed-Signers-Pfade stammen ausschließlich aus der hostlokalen
+Executor-Konfiguration.
 
 ## Bindung der Einmalfreigabe
 
@@ -75,7 +84,7 @@ Paramiko-Adapter folgende Schritte aus:
 3. mit genau diesem Hostkey und der lokalen Identity verbinden;
 4. per SFTP-`lstat` alles außer einer regulären Datei abweisen;
 5. Größenlimit vor und während des Streams erzwingen;
-6. in eine exklusive private Staging-Datei schreiben;
+6. in eine exklusive private Staging-Datei (Modus `0600`) schreiben;
 7. Bytezahl prüfen und `fsync` ausführen;
 8. den gepinnten Zielordner erneut prüfen und relativ zu dessen offenem Handle
    mit einer plattformspezifischen No-Replace-Operation committen;
@@ -89,7 +98,7 @@ Passwörter oder interaktive Prompts.
 
 `state_root/attempts/` muss vor dem Start existieren. Jeder Transfer reserviert
 einen unveränderlichen JSON-Versuchseintrag. Nach der Reservierung erzeugt jedes
-Ergebnis ein redigiertes Receipt unter `receipt_root`. Ein erfolgreiches
+Ergebnis ein bereinigtes Receipt unter `receipt_root`. Ein erfolgreiches
 Receipt enthält zusätzlich Größe und Inhalts-SHA-256; ein fehlgeschlagenes nur
 einen generischen Fehlercode. Receipts enthalten keine Credentialpfade,
 Credentialwerte, privaten Schlüssel oder Dateiinhalte und werden nicht nach

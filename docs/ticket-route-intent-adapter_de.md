@@ -1,5 +1,7 @@
 # Ticket-Route-Intent-Adapter
 
+[English](ticket-route-intent-adapter.md) | [Deutsch](ticket-route-intent-adapter_de.md)
+
 `system-gap-master` 1.5 ergänzt einen schmalen Adapter zwischen der
 öffentlichen Routing-API von `ticket-master` 1.11 und einem bereits
 vorhandenen system-gap-Transport. Die ausdrückliche Integrationsabhängigkeit

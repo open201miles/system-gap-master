@@ -1,5 +1,7 @@
 # Adapting your agents to the yard
 
+[English](adapting-your-agents.md) | [Deutsch](adapting-your-agents_de.md)
+
 system-gap-master is convention + a tiny gate script; the actual work is done by
 whatever agents you run. Wire it in three places.
 

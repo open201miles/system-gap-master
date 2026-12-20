@@ -1,5 +1,7 @@
 # Rule-file mirror
 
+[English](rulefile-mirror.md) | [Deutsch](rulefile-mirror_de.md)
+
 `scripts/rulefile_mirror.py` keeps a yard's snapshots of local agent rule files
 (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, ...) current and makes drift visible.
 

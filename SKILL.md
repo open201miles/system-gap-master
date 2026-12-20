@@ -3,6 +3,8 @@ name: system-gap-master
 description: Daily cross-machine sync ritual for multi-agent setups. Use this when the user says "/sync", "run the sync", "check the sync yard", when a session-start reminder says today's sync is missing, or when bringing knowledge from one machine/agent to another via the shared sync folder.
 ---
 
+[English](SKILL.md) | [Deutsch](SKILL_de.md)
+
 # system-gap-master — the daily sync ritual (v1)
 
 You are executing the daily synchronization between this machine and the

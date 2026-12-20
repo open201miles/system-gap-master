@@ -1,5 +1,7 @@
 # The system-gap-master Protocol
 
+[English](PROTOCOL.md) | [Deutsch](PROTOCOL_de.md)
+
 The full specification of the protocol. The copy-ready starter files live in
 `system_gap_master/yard_template/`; this document explains the rules and the reasoning behind them.
 
