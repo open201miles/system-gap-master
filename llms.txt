@@ -83,7 +83,7 @@ separate state silos.
 - Strictly adheres to ten architectural invariants (`INV-LOCAL-01` to `INV-SLA-10`),
   including local-first privacy, non-elevation (`RunAsInvoker`), machine-owned slot
   isolation, delete-after-read messaging, and dual security SLA (48h acknowledgment,
-  5-day triage commitment).
+  5-day triage goal).
 - No credentials, tokens, private case data or live databases belong in the
   sync yard (Rule 6).
 - Each machine writes only its own host slot plus shared drop zones.

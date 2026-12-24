@@ -22,7 +22,7 @@ Thank you for your interest in contributing to **system-gap-master**!
 7. **Gated Preflight & Idempotent Daily Ritual (`INV-GATE-07`)**: The daily sync gate enforces once-per-day execution with audit trail in `DAILY_SYNC_LOG.md`.
 8. **Cryptographically Bound SFTP & Detached Verification (`INV-PEER-08`)**: Trusted-peer preparation enforces sha256 checksums and detached Ed25519/GPG signatures; unsigned or tampered payloads are rejected fail-closed.
 9. **100% Permissive Audited Dependency Stack (`INV-LIC-09`)**: Clean MIT/PSFL stack audited in `THIRD_PARTY_LICENSES.md` and `THIRD_PARTY_LICENSES.txt`, zero copyleft or AGPL contamination.
-10. **Dual Security Response & Triage SLA (`INV-SLA-10`)**: 48-hour response and 5-day triage commitment via canonical security channels.
+10. **Dual Security Response & Triage SLA (`INV-SLA-10`)**: 48-hour response and 5-day triage goal via canonical security channels.
 
 ### Development Guidelines
 
@@ -55,7 +55,7 @@ Vielen Dank für Ihr Interesse an einer Mitarbeit an **system-gap-master**!
 7. **Tägliches Ritual mit Tages-Gate (`INV-GATE-07`)**: Das tägliche Synchronisations-Gate verhindert redundante Mehrfachläufe pro Kalendertag.
 8. **Kryptografisch gebundene Peer-Prüfung (`INV-PEER-08`)**: SFTP- und Peer-Pfade erzwingen SHA-256 Hashes und getrennte Signaturen vor jeglicher Übertragung.
 9. **100% permissiver Lizenz-Stack (`INV-LIC-09`)**: Rein MIT-/PSFL-lizenziert, auditiert in `THIRD_PARTY_LICENSES.md` und `THIRD_PARTY_LICENSES.txt`, null Copyleft.
-10. **Zweisprachige Sicherheits-SLA (`INV-SLA-10`)**: Verbindliche 48h Reaktionszeit und 5 Tage Triage-Zusage.
+10. **Zweisprachige Sicherheits-SLA (`INV-SLA-10`)**: Angestrebte 48h Reaktionszeit und 5 Tage Triage-Zielfrist.
 
 ### Richtlinien für Entwickler
 

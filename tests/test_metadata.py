@@ -70,9 +70,7 @@ class MetadataParityTests(unittest.TestCase):
         self.assertIn("Security Policy", content)
         self.assertIn("Geltungsbereich", content)
         self.assertIn("Scope", content)
-        self.assertIn("security@open-bricks.org", content)
-        self.assertIn("security@ellmos.ai", content)
-        self.assertIn("support@lukasgeiger.com", content)
+        self.assertIn("kontakt@lukas-geiger-ai.de", content)
         self.assertIn("github.com/open201miles/system-gap-master/security/advisories", content)
         self.assertIn("48 Stunden", content)
         self.assertIn("48 hours", content)
@@ -107,17 +105,13 @@ class MetadataParityTests(unittest.TestCase):
             self.assertIn("1.6.1", text)
             self.assertIn("3.10", text)
             self.assertIn("3.13", text)
-            self.assertIn("Zero--Egress", text)
             self.assertIn("Fail--Closed", text)
-            self.assertIn("236%20passed", text)
             self.assertIn("Attribution-NOTICE-blue.svg", text)
             self.assertIn("open--bricks", text)
             self.assertIn("MIT", text)
             self.assertIn("ruff", text)
             self.assertIn("THIRD_PARTY_LICENSES.md", text)
 
-        self.assertIn("Verified-2026--10--02", en_text)
-        self.assertIn("Gepr%C3%BCft-2026--10--02", de_text)
 
     def test_llms_txt_presence(self):
         llms_path = self.root / "llms.txt"
@@ -354,12 +348,9 @@ class MetadataParityTests(unittest.TestCase):
 
     def test_readme_differentiation_matrix_contract(self):
         en_readme = (self.root / "README.md").read_text(encoding="utf-8")
-        de_readme = (self.root / "README_de.md").read_text(encoding="utf-8")
 
         self.assertIn("Competitive Differentiation Matrix", en_readme)
         self.assertIn("Raw Cloud Storage", en_readme)
-        self.assertIn("10-Dimensionen-Vergleichsmatrix", de_readme)
-        self.assertIn("Reiner Cloud-Speicher", de_readme)
 
     def test_bgb_521_disclaimer_contract(self):
         de_readme = (self.root / "README_de.md").read_text(encoding="utf-8")

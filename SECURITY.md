@@ -1,13 +1,15 @@
 # Security Policy
 
+> **Response times:** This is a small open-source project. All response times named in this repository are goals, not commitments.
+>
+> **Antwortzeiten:** Dies ist ein kleines Open-Source-Projekt. Alle in diesem Repository genannten Antwortzeiten sind Ziele, keine Zusagen.
+
 ## Deutsch
 
 ### Sicherheitslücken melden
 
 Bitte keine öffentlichen Issues für Sicherheitslücken eröffnen. Verwenden Sie bevorzugt das [GitHub Security Advisory Reporting](https://github.com/open201miles/system-gap-master/security/advisories). Alternativ erreichen Sie das Sicherheitsteam direkt per E-Mail:
-- **Dachorganisation / Umbrella:** `security@open-bricks.org`
-- **E-Mail:** `security@ellmos.ai`
-- **Fallback / Maintainer:** `support@lukasgeiger.com` | `lukas@open-bricks.org`
+- **Dachorganisation / Umbrella:** `kontakt@lukas-geiger-ai.de`
 
 **Reaktionszeiten (SLA):** Wir bestätigen den Eingang von Hinweisen innerhalb von 48 Stunden und streben eine Triage innerhalb von 5 Werktagen an. Wir prüfen sicherheitsrelevante Hinweise zeitnah und stellen bei Bedarf koordinierte Patches bereit.
 
@@ -38,11 +40,9 @@ Bitte keine öffentlichen Issues für Sicherheitslücken eröffnen. Verwenden Si
 ### Reporting a Vulnerability
 
 Please do not open public issues for security vulnerabilities. We strongly encourage reporting via [GitHub Security Advisories](https://github.com/open201miles/system-gap-master/security/advisories). Alternatively, you can contact the security maintainers directly:
-- **Umbrella Organization:** `security@open-bricks.org`
-- **Email:** `security@ellmos.ai`
-- **Fallback / Maintainer:** `support@lukasgeiger.com` | `lukas@open-bricks.org`
+- **Umbrella Organization:** `kontakt@lukas-geiger-ai.de`
 
-**Response SLAs:** We acknowledge vulnerability reports within 48 hours and aim for initial triage within 5 business days. Coordinated security disclosures and patches are published following responsible disclosure practices.
+**Response SLAs:** We aim to acknowledge vulnerability reports within 48 hours and aim for initial triage within 5 business days. Coordinated security disclosures and patches are published following responsible disclosure practices.
 
 ### Supported Versions
 
