@@ -42,7 +42,7 @@ Bitte keine öffentlichen Issues für Sicherheitslücken eröffnen. Verwenden Si
 Please do not open public issues for security vulnerabilities. We strongly encourage reporting via [GitHub Security Advisories](https://github.com/open201miles/system-gap-master/security/advisories). Alternatively, you can contact the security maintainers directly:
 - **Umbrella Organization:** `kontakt@lukas-geiger-ai.de`
 
-**Response SLAs:** We aim to acknowledge vulnerability reports within 48 hours and aim for initial triage within 5 business days. Coordinated security disclosures and patches are published following responsible disclosure practices.
+**Response SLAs:** We aim to acknowledge vulnerability reports within 48 hours and to provide initial triage within 5 business days. Coordinated security disclosures and patches are published following responsible disclosure practices.
 
 ### Supported Versions
 

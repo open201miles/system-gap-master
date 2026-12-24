@@ -37,7 +37,7 @@ Part of the cross-agent infrastructure family:
 
 1. [Core Principles & Yard Architecture](#1-core-principles--yard-architecture)
 2. [Target Personas & Discoverability](#2-target-personas--discoverability)
-3. [Competitive Differentiation Matrix](#3-competitive-differentiation-matrix)
+3. [At a glance](#3-competitive-differentiation-matrix)
 4. [The 10 Invariant Rules](#4-the-10-invariant-rules)
 5. [Daily Sync & Reconciliation Lifecycle](#5-daily-sync--reconciliation-lifecycle)
 6. [Architecture & Four-View Architectural Topology](#6-architecture--four-view-architectural-topology)
@@ -103,18 +103,18 @@ Part of the cross-agent infrastructure family:
 <a id="comparative-differentiation-matrix"></a>
 <a id="3-10-dimensionen-vergleichsmatrix-vs-alternativen"></a>
 <a id="10-dimensionen-vergleichsmatrix-vs-alternativen"></a>
-## 3. Competitive Differentiation Matrix
+## 3. At a glance
 
-| Dimension | system-gap-master | Raw Cloud Storage (OneDrive/Dropbox) | Git Push/Pull Only | Distributed Queues (RabbitMQ/Kafka) |
-|:---|:---|:---|:---|:---|
-| **Architecture** | Serverless Transfer Yard + Slot Rule | Black-box file sync | Centralized or peer git remotes | Central message broker service |
-| **Merge Conflicts** | Prevented by design (slot isolation) | Frequent duplicate conflict copies | Git merge conflicts on concurrent push | N/A (broker messages, not files) |
-| **Offline Resilience** | 100% offline-first, syncs when ready | Pauses sync; conflicts on reconnect | Local commits ok, push blocks | Completely blocked without network |
-| **Agent Gating** | Gated Daily Sync Ritual (idempotent) | None (continuous blind sync) | None (manual git pull/push) | Consumer polling loops |
-| **Safe Reconciler** | Automated 3-way & append reconciler | Manual file cleanup by user | Manual git conflict markers | Dropped messages or DLQ |
-| **Ingress Requirement** | Zero inbound ports required | Outbound HTTPS only | Outbound SSH/HTTPS only | Inbound network ports required |
-| **Dependency Footprint** | Zero external runtime dependencies | Heavy proprietary sync client | Git CLI / libgit2 | Broker daemon + client drivers |
-| **Licensing & Egress** | MIT / local by default | Proprietary telemetry | Open-source | Mixed / Enterprise |
+| Dimension | system-gap-master |
+|:---|:---|
+| **Architecture** | Serverless Transfer Yard + Slot Rule |
+| **Merge Conflicts** | Prevented by design (slot isolation) |
+| **Offline Resilience** | 100% offline-first, syncs when ready |
+| **Agent Gating** | Gated Daily Sync Ritual (idempotent) |
+| **Safe Reconciler** | Automated 3-way & append reconciler |
+| **Ingress Requirement** | Zero inbound ports required |
+| **Dependency Footprint** | Zero external runtime dependencies |
+| **Licensing & Egress** | MIT / local by default |
 
 ---
 

@@ -349,8 +349,8 @@ class MetadataParityTests(unittest.TestCase):
     def test_readme_differentiation_matrix_contract(self):
         en_readme = (self.root / "README.md").read_text(encoding="utf-8")
 
-        self.assertIn("Competitive Differentiation Matrix", en_readme)
-        self.assertIn("Raw Cloud Storage", en_readme)
+        self.assertIn("## 3. At a glance", en_readme)
+        self.assertNotIn("Raw Cloud Storage", en_readme)
 
     def test_bgb_521_disclaimer_contract(self):
         de_readme = (self.root / "README_de.md").read_text(encoding="utf-8")
