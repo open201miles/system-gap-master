@@ -11,7 +11,7 @@
 Bitte keine öffentlichen Issues für Sicherheitslücken eröffnen. Verwenden Sie bevorzugt das [GitHub Security Advisory Reporting](https://github.com/open201miles/system-gap-master/security/advisories). Alternativ erreichen Sie das Sicherheitsteam direkt per E-Mail:
 - **Dachorganisation / Umbrella:** `kontakt@lukas-geiger-ai.de`
 
-**Reaktionszeiten (SLA):** Wir bestätigen den Eingang von Hinweisen innerhalb von 48 Stunden und streben eine Triage innerhalb von 5 Werktagen an. Wir prüfen sicherheitsrelevante Hinweise zeitnah und stellen bei Bedarf koordinierte Patches bereit.
+**Reaktionszeiten (SLA):** Wir streben an, den Eingang von Hinweisen innerhalb von 48 Stunden zu bestätigen und sie innerhalb von 5 Werktagen einzuordnen. Wir prüfen sicherheitsrelevante Hinweise zeitnah und stellen bei Bedarf koordinierte Patches bereit.
 
 ### Unterstützte Versionen
 
