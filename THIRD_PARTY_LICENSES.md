@@ -33,7 +33,7 @@ All direct, optional, and development dependencies utilized across `system-gap-m
 | `INV-GATE-07` | Gated Preflight & Idempotent Daily Ritual | The daily sync gate (`scripts/system_gap_daily_check.py`) enforces once-per-day execution with audit trail in `DAILY_SYNC_LOG.md`. | `tests/test_system_gap_daily_check.py`, `scripts/system_gap_daily_check.py` | **VERIFIED** |
 | `INV-PEER-08` | Cryptographically Bound SFTP & Detached Verification | Trusted-peer preparation enforces sha256 checksums and detached Ed25519/GPG signatures; unsigned or tampered payloads are rejected fail-closed. | `tests/test_trusted_peer_sftp_executor.py`, `tests/test_trusted_peer_paths.py` | **VERIFIED** |
 | `INV-LIC-09` | 100% Permissive Audited Dependency Stack | Clean MIT/PSFL stack audited in this document, zero copyleft or AGPL contamination. | `tests/test_metadata.py`, `THIRD_PARTY_LICENSES.txt` | **VERIFIED** |
-| `INV-SLA-10` | Dual Security Response & Triage SLA | Commitments to 48-hour response and 5-day triage via canonical security channels (`security@open-bricks.org`, `security@ellmos.ai`). | `SECURITY.md`, `tests/test_metadata.py` | **VERIFIED** |
+| `INV-SLA-10` | Dual Security Response & Triage SLA | Goals of 48-hour response and 5-day triage via canonical security channels (`kontakt@lukas-geiger-ai.de`). | `SECURITY.md`, `tests/test_metadata.py` | **VERIFIED** |
 
 ---
 

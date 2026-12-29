@@ -9,16 +9,11 @@
 [![Version](https://img.shields.io/badge/Version-1.6.1-blue.svg)](pyproject.toml)
 [![Python](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue.svg)](https://www.python.org/)
 [![Platform](https://img.shields.io/badge/Plattform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey.svg)](https://github.com/open201miles/system-gap-master)
-[![Privacy](https://img.shields.io/badge/Privatsph%C3%A4re-100%25%20Offline%20%7C%20Zero--Egress-brightgreen.svg)](SECURITY.md)
 [![Security](https://img.shields.io/badge/Sicherheit-Local--First%20%7C%20Fail--Closed-green.svg)](SECURITY.md)
-[![Security SLA](https://img.shields.io/badge/Sicherheits--SLA-48h%20%7C%205d%20Triage-blue.svg)](SECURITY.md)
-[![Tests](https://img.shields.io/badge/Tests-236%20passed%20%7C%2042%20subtests-brightgreen.svg)](tests/)
 [![Code style: Ruff](https://img.shields.io/badge/Code--Stil-ruff-000000.svg)](https://github.com/astral-sh/ruff)
-[![Third-Party Audited](https://img.shields.io/badge/Drittanbieter--Lizenzen-auditiert%20%7C%20100%25%20permissiv-brightgreen.svg)](THIRD_PARTY_LICENSES.md)
 [![Level 1 SBOM: Plain Text](https://img.shields.io/badge/Level%201%20SBOM-Plain%20Text-blue.svg)](THIRD_PARTY_LICENSES.txt)
 [![Attribution: NOTICE](https://img.shields.io/badge/Attribution-NOTICE-blue.svg)](NOTICE)
 [![Mitwirken](https://img.shields.io/badge/Mitwirken-willkommen-brightgreen.svg)](CONTRIBUTING.md)
-[![Geprüft: 2026-10-02](https://img.shields.io/badge/Gepr%C3%BCft-2026--10--02-blue.svg)](https://github.com/open201miles/system-gap-master)
 [![Protocol](https://img.shields.io/badge/Protokoll-Serverless%20Multi--Agent%20Sync-green.svg)](PROTOCOL.md)
 [![LLM Indexing](https://img.shields.io/badge/LLM%20Indexierung-llms.txt-purple.svg)](llms.txt)
 [![Ecosystem](https://img.shields.io/badge/Ökosystem-ELLMOS%20AI-blue)](https://github.com/ellmos-ai)
@@ -41,7 +36,7 @@ Teil der geräteübergreifenden Infrastruktur-Familie:
 
 1. [Kernprinzipien & Yard-Architektur](#1-kernprinzipien--yard-architektur)
 2. [Zielgruppen & Discoverability](#2-zielgruppen--discoverability)
-3. [10-Dimensionen-Vergleichsmatrix vs. Alternativen](#3-10-dimensionen-vergleichsmatrix-vs-alternativen)
+3. [Eigenschaften im Überblick](#3-10-dimensionen-vergleichsmatrix-vs-alternativen)
 4. [Die 10 Kernregeln](#4-die-10-kernregeln)
 5. [Täglicher Sync- & Reconciliation-Lebenszyklus](#5-taeglicher-sync--reconciliation-lebenszyklus)
 6. [Architektur & Vier-Sichten-Topologie](#6-architektur--vier-sichten-topologie)
@@ -80,7 +75,7 @@ Teil der geräteübergreifenden Infrastruktur-Familie:
 | **Nachrichtenkanal** | Vergängliche, atomare Delete-after-Read Postfächer (`messages/to-<host>.md`) |
 | **Statussynchronisation** | Snapshots & Adapter-Nutzdaten (`db-transit/`); keine Synchronisation aktiver SQLite/WAL |
 | **Governance & Lizenz** | [MIT-Lizenz](LICENSE) (Zero Copyleft, Unprivilegierte `RunAsInvoker`-Ausführung) |
-| **Sicherheits-SLA** | 48h Reaktionszeit / 5-Tage Triage-Zusage ([`SECURITY.md`](SECURITY.md)) |
+| **Sicherheits-SLA** | 48h Reaktionszeit / 5-Tage Triage-Zielfrist ([`SECURITY.md`](SECURITY.md)) |
 
 ---
 
@@ -98,16 +93,6 @@ Teil der geräteübergreifenden Infrastruktur-Familie:
 - **[PERSONA-03] Offline-First-Infrastruktur- & DevOps-Ingenieure**: Zuverlässigkeits- und Plattform-Ingenieure, die 100% Offline-Fähigkeit, reproduzierbares Bootstrap via Runbooks und strikte unprivilegierte Ausführung (`RunAsInvoker`) fordern.
 - **[PERSONA-04] IT-Sicherheits-, Datenschutz- & Compliance-Verantwortliche**: Security-Teams, die null Telemetrie-Egress, absolutes Secret-Verbot in Sync-Bereichen, kryptografisch verifizierten Peer-Transfer und auditierte permissive Open-Source-Lizenzen verlangen.
 
-### Relevante Suchbegriffe (High-Intent Search Queries)
-
-| Suchbereich | Englisch (EN) | Deutsch (DE) |
-|:---|:---|:---|
-| **Sync-Protokoll** | `serverless multi machine sync protocol` | `Serverlose Multi-Machine Synchronisation` |
-| **Flotten-Koordination** | `AI agent transfer yard cross device` | `KI-Agenten Transfer Yard geräteübergreifend` |
-| **Zustandsmanagement** | `multi workstation developer state sync` | `Entwickler Workstation Zustand synchronisieren` |
-| **Konfliktverteidigung** | `conflict copy reconciler python` | `Konfliktkopien Reconciler Python` |
-| **Sicherheit & Datenschutz**| `local-first zero-egress multi-agent coordination` | `Local-First Zero-Egress Multi-Agenten Koordination` |
-
 ---
 
 <a id="sec-03"></a>
@@ -115,18 +100,18 @@ Teil der geräteübergreifenden Infrastruktur-Familie:
 <a id="comparative-differentiation-matrix"></a>
 <a id="3-10-dimensionen-vergleichsmatrix-vs-alternativen"></a>
 <a id="10-dimensionen-vergleichsmatrix-vs-alternativen"></a>
-## 3. 10-Dimensionen-Vergleichsmatrix vs. Alternativen
+## 3. Eigenschaften im Überblick
 
-| Dimension | system-gap-master | Reiner Cloud-Speicher (OneDrive/Dropbox) | Nur Git Push/Pull | Verteilte Message-Broker (RabbitMQ/Kafka) |
-|:---|:---|:---|:---|:---|
-| **Architektur** | Serverloser Transfer Yard + Slot-Regel | Black-Box Dateisynchronisation | Zentrales oder Peer Git-Remote | Zentraler Message-Broker-Dienst |
-| **Merge-Konflikte** | Durch Design verhindert (Slot-Isolation) | Häufige doppelte Konfliktdateien | Git-Merge-Konflikte bei Concurrent Push | Entfällt (Nachrichten, keine Dateien) |
-| **Offline-Resilienz** | 100% Offline-First, synchronisiert bei Verbindung | Pausiert; Konflikte bei Reconnect | Lokale Commits möglich, Push blockiert | Ohne Netzwerkverbindung blockiert |
-| **Agenten-Gating** | Gated Daily Sync Ritual (idempotent) | Keines (blinde Dauersynchronisation) | Keines (manuelles Git Pull/Push) | Consumer-Polling-Schleifen |
-| **Sicherer Reconciler** | Automatischer 3-Wege- & Append-Reconciler | Manuelle Dateibereinigung durch Nutzer | Manuelle Git-Konfliktmarker | Verworfene Nachrichten oder DLQ |
-| **Netzwerk-Ingress** | Keine eingehenden Ports erforderlich | Nur ausgehendes HTTPS | Nur ausgehendes SSH/HTTPS | Eingehende Ports zwingend nötig |
-| **Abhängigkeiten** | Keine externen Laufzeitabhängigkeiten | Schwerer proprietärer Sync-Client | Git-CLI / libgit2 | Broker-Daemon + Client-Treiber |
-| **Lizenzierung & Egress**| MIT / standardmäßig lokal | Proprietäre Telemetrie | Open-source | Gemischt / Enterprise-Lizenzen |
+| Dimension | system-gap-master |
+|:---|:---|
+| **Architektur** | Serverloser Transfer Yard + Slot-Regel |
+| **Merge-Konflikte** | Durch Design verhindert (Slot-Isolation) |
+| **Offline-Resilienz** | 100% Offline-First, synchronisiert bei Verbindung |
+| **Agenten-Gating** | Gated Daily Sync Ritual (idempotent) |
+| **Sicherer Reconciler** | Automatischer 3-Wege- & Append-Reconciler |
+| **Netzwerk-Ingress** | Keine eingehenden Ports erforderlich |
+| **Abhängigkeiten** | Keine externen Laufzeitabhängigkeiten |
+| **Lizenzierung & Egress**| MIT / standardmäßig lokal |
 
 ---
 
@@ -269,7 +254,7 @@ flowchart TD
   | - Opt-in-SFTP-Executor: eigener Pfad, verbindet nur bei erteiltem Transfer       |
   | - Null-Secrets-Regel (Regel 6): Zugangsdaten strikt hostlokal, niemals im Yard   |
   | - Permissiver Lizenz-Stack (INV-LIC-09): MIT-Lizenz, null AGPL / Copyleft-Taint  |
-  | - Sicherheits-SLA (INV-SLA-10): verbindlich 48h Antwort / 5d Triage; § 521 BGB   |
+  | - Sicherheits-SLA (INV-SLA-10): angestrebt 48h Antwort / 5d Triage; § 521 BGB    |
   | - Level 1 SBOM: Plain-Text Begleiter THIRD_PARTY_LICENSES.txt auditiert 2026-10-02|
   +----------------------------------------------------------------------------------+
 ========================================================================================
@@ -525,7 +510,7 @@ Nutze `--check` für eine schreibgeschützte Vorschau. `snapshots/` und `CONFIG-
 | **INV-GATE-07** | **Tages-Gate & Idempotenter Ablauf** | Preflight-Prüfung (`scripts/system_gap_daily_check.py`) verhindert Mehrfachausführungen am selben Tag. | Idempotenter Statusabgleich mit Protokollierung in `DAILY_SYNC_LOG.md`. |
 | **INV-PEER-08** | **Kryptographische Peer-Prüfung** | SFTP-Peer-Transfers erfordern SHA256-Prüfsummen und abgetrennte Ed25519/GPG-Signaturen. | Nicht-ausführbare Receipt-Erstellung mit Fail-Closed Signaturverifikation. |
 | **INV-LIC-09** | **100 % Permissiver Lizenz-Stack** | Sauberer Open-Source-Stack geprüft in `THIRD_PARTY_LICENSES.md`; frei von Copyleft- oder AGPL-Bindungen. | Kontinuierliche Prüfung der Laufzeit- und Entwicklungswerkzeuge. |
-| **INV-SLA-10** | **Duale Sicherheits-SLA** | Garantierte 48-Stunden-Rückmeldung und 5-Tage-Triage für sicherheitsrelevante Meldungen. | Direkte Meldewege über `security@open-bricks.org` und `security@ellmos.ai`. |
+| **INV-SLA-10** | **Duale Sicherheits-SLA** | Angestrebte 48-Stunden-Rückmeldung und 5-Tage-Triage für sicherheitsrelevante Meldungen. | Direkte Meldewege über `kontakt@lukas-geiger-ai.de`. |
 
 ---
 

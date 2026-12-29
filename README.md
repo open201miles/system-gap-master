@@ -9,16 +9,11 @@
 [![Version](https://img.shields.io/badge/version-1.6.1-blue.svg)](pyproject.toml)
 [![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue.svg)](https://www.python.org/)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey.svg)](https://github.com/open201miles/system-gap-master)
-[![Privacy](https://img.shields.io/badge/privacy-100%25%20Offline%20%7C%20Zero--Egress-brightgreen.svg)](SECURITY.md)
 [![Security](https://img.shields.io/badge/security-Local--First%20%7C%20Fail--Closed-green.svg)](SECURITY.md)
-[![Security SLA](https://img.shields.io/badge/security--sla-48h%20%7C%205d%20triage-blue.svg)](SECURITY.md)
-[![Tests](https://img.shields.io/badge/tests-236%20passed%20%7C%2042%20subtests-brightgreen.svg)](tests/)
 [![Code style: Ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
-[![Third-Party Audited](https://img.shields.io/badge/third--party--licenses-audited%20%7C%20100%25%20permissive-brightgreen.svg)](THIRD_PARTY_LICENSES.md)
 [![Level 1 SBOM: Plain Text](https://img.shields.io/badge/Level%201%20SBOM-Plain%20Text-blue.svg)](THIRD_PARTY_LICENSES.txt)
 [![Attribution: NOTICE](https://img.shields.io/badge/Attribution-NOTICE-blue.svg)](NOTICE)
 [![Contributing](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](CONTRIBUTING.md)
-[![Verified: 2026-10-02](https://img.shields.io/badge/Verified-2026--10--02-blue.svg)](https://github.com/open201miles/system-gap-master)
 [![Protocol](https://img.shields.io/badge/Protocol-Serverless%20Multi--Agent%20Sync-green.svg)](PROTOCOL.md)
 [![LLM Indexing](https://img.shields.io/badge/LLM%20Indexing-llms.txt-purple.svg)](llms.txt)
 [![Ecosystem](https://img.shields.io/badge/Ecosystem-ELLMOS%20AI-blue)](https://github.com/ellmos-ai)
@@ -41,7 +36,7 @@ Part of the cross-agent infrastructure family:
 
 1. [Core Principles & Yard Architecture](#1-core-principles--yard-architecture)
 2. [Target Personas & Discoverability](#2-target-personas--discoverability)
-3. [Competitive Differentiation Matrix](#3-competitive-differentiation-matrix)
+3. [At a glance](#3-competitive-differentiation-matrix)
 4. [The 10 Invariant Rules](#4-the-10-invariant-rules)
 5. [Daily Sync & Reconciliation Lifecycle](#5-daily-sync--reconciliation-lifecycle)
 6. [Architecture & Four-View Architectural Topology](#6-architecture--four-view-architectural-topology)
@@ -98,16 +93,6 @@ Part of the cross-agent infrastructure family:
 - **[PERSONA-03] Offline-First Infrastructure & DevOps Engineers**: Site reliability and systems engineers requiring 100% offline-first operation, reproducible zero-network bootstrapping via runbooks, and strict unprivileged execution (`RunAsInvoker`).
 - **[PERSONA-04] Enterprise Security, Privacy & Compliance Officers**: Security teams enforcing zero telemetry egress, zero credentials in shared folders, cryptographically verified peer-to-peer transfers, and audited permissive licensing.
 
-### High-Intent Search Queries
-
-| Query Domain | English (EN) | German (DE) |
-|:---|:---|:---|
-| **Sync Protocol** | `serverless multi machine sync protocol` | `Serverlose Multi-Machine Synchronisation` |
-| **Fleet Coordination** | `AI agent transfer yard cross device` | `KI-Agenten Transfer Yard geräteübergreifend` |
-| **State Management** | `multi workstation developer state sync` | `Entwickler Workstation Zustand synchronisieren` |
-| **Conflict Defense** | `conflict copy reconciler python` | `Konfliktkopien Reconciler Python` |
-| **Security & Privacy** | `local-first zero-egress multi-agent coordination` | `Local-First Zero-Egress Multi-Agenten Koordination` |
-
 ---
 
 <a id="sec-03"></a>
@@ -117,18 +102,18 @@ Part of the cross-agent infrastructure family:
 <a id="comparative-differentiation-matrix"></a>
 <a id="3-10-dimensionen-vergleichsmatrix-vs-alternativen"></a>
 <a id="10-dimensionen-vergleichsmatrix-vs-alternativen"></a>
-## 3. Competitive Differentiation Matrix
+## 3. At a glance
 
-| Dimension | system-gap-master | Raw Cloud Storage (OneDrive/Dropbox) | Git Push/Pull Only | Distributed Queues (RabbitMQ/Kafka) |
-|:---|:---|:---|:---|:---|
-| **Architecture** | Serverless Transfer Yard + Slot Rule | Black-box file sync | Centralized or peer git remotes | Central message broker service |
-| **Merge Conflicts** | Prevented by design (slot isolation) | Frequent duplicate conflict copies | Git merge conflicts on concurrent push | N/A (broker messages, not files) |
-| **Offline Resilience** | 100% offline-first, syncs when ready | Pauses sync; conflicts on reconnect | Local commits ok, push blocks | Completely blocked without network |
-| **Agent Gating** | Gated Daily Sync Ritual (idempotent) | None (continuous blind sync) | None (manual git pull/push) | Consumer polling loops |
-| **Safe Reconciler** | Automated 3-way & append reconciler | Manual file cleanup by user | Manual git conflict markers | Dropped messages or DLQ |
-| **Ingress Requirement** | Zero inbound ports required | Outbound HTTPS only | Outbound SSH/HTTPS only | Inbound network ports required |
-| **Dependency Footprint** | Zero external runtime dependencies | Heavy proprietary sync client | Git CLI / libgit2 | Broker daemon + client drivers |
-| **Licensing & Egress** | MIT / local by default | Proprietary telemetry | Open-source | Mixed / Enterprise |
+| Dimension | system-gap-master |
+|:---|:---|
+| **Architecture** | Serverless Transfer Yard + Slot Rule |
+| **Merge Conflicts** | Prevented by design (slot isolation) |
+| **Offline Resilience** | 100% offline-first, syncs when ready |
+| **Agent Gating** | Gated Daily Sync Ritual (idempotent) |
+| **Safe Reconciler** | Automated 3-way & append reconciler |
+| **Ingress Requirement** | Zero inbound ports required |
+| **Dependency Footprint** | Zero external runtime dependencies |
+| **Licensing & Egress** | MIT / local by default |
 
 ---
 
@@ -271,7 +256,7 @@ flowchart TD
   | - Opt-in SFTP executor: separate path, connects only for a granted transfer      |
   | - Zero Secrets Rule (Rule 6): credentials stay strictly host-local, never in yard|
   | - Permissive License Stack (INV-LIC-09): MIT License, zero AGPL / copyleft taint |
-  | - Security SLA (INV-SLA-10): binding 48h response / 5d triage; § 521 BGB notice  |
+  | - Security SLA (INV-SLA-10): targeted 48h response / 5d triage; § 521 BGB notice |
   | - Level 1 SBOM: plain-text companion THIRD_PARTY_LICENSES.txt audited 2026-10-02 |
   +----------------------------------------------------------------------------------+
 ========================================================================================
@@ -531,7 +516,7 @@ Use `--check` for a read-only preview. `snapshots/` and `CONFIG-STATE.md` are de
 | **INV-GATE-07** | **Gated Daily Sync Ritual** | Daily sync preflight (`scripts/system_gap_daily_check.py`) prevents duplicate runs and records completions. | Idempotent daily gate state recorded in `DAILY_SYNC_LOG.md`. |
 | **INV-PEER-08** | **Cryptographic Peer Verification** | SFTP peer preparation requires SHA256 verification and detached Ed25519/GPG signatures before transfer. | Non-executable receipt preparation with fail-closed signature enforcement. |
 | **INV-LIC-09** | **100% Permissive Dependency Stack** | Clean open-source stack audited in `THIRD_PARTY_LICENSES.md`; zero copyleft or AGPL taint. | Continuous dependency audit covering runtime and development tooling. |
-| **INV-SLA-10** | **Dual Security Response SLA** | Committed 48-hour response acknowledgment and 5-day triage commitment for security advisories. | Direct security reporting via `security@open-bricks.org` and `security@ellmos.ai`. |
+| **INV-SLA-10** | **Dual Security Response SLA** | Targeted 48-hour response acknowledgment and 5-day triage goal for security advisories. | Direct security reporting via `kontakt@lukas-geiger-ai.de`. |
 
 ---
 
@@ -659,7 +644,7 @@ In the verification recorded in `llms.txt` (2026-10-02), 236 tests and 42 subtes
 <a id="sicherheitsrichtlinie--gesetzlicher-haftungsausschluss"></a>
 ## 18. Security Policy & Statutory Disclaimer
 
-- **Security Policy:** See [`SECURITY.md`](SECURITY.md) for vulnerability disclosure procedures, dual SLAs (48-hour response, 5-day triage commitment), and supported version branches.
+- **Security Policy:** See [`SECURITY.md`](SECURITY.md) for vulnerability disclosure procedures, dual SLAs (48-hour response, 5-day triage goal), and supported version branches.
 - **Zero-Secrets Invariant:** Never place credentials, API tokens, private keys, or confidential case data in the sync yard (Rule 6).
 - **Attribution & Notice:** See [`NOTICE`](NOTICE) for canonical copyright and attribution notices.
 - **Third-Party Transparency:** Full dependency audit and non-elevation guarantees in [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md).
